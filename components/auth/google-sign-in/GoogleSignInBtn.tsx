@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabase/client";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
 
 export function GoogleSignInBtn() {
-  const { isAdmin } = useAdminAuth();
+  const { isAdmin, adminUser } = useAdminAuth();
   const [signingIn, setSigningIn] = useState(false);
 
   const handleSignIn = async () => {
@@ -28,7 +28,7 @@ export function GoogleSignInBtn() {
         href="/admin"
         className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-800"
       >
-        <span>لوحة التحكم</span>
+        <span>لوحة التحكم ({adminUser?.name || adminUser?.email || "المسؤول"})</span>
       </Link>
     );
   }

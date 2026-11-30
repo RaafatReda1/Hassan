@@ -2,22 +2,44 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
-import { checkIsAdmin } from "@/lib/supabase/auth";
+import { checkIsAdmin, type AdminCheckResult } from "@/lib/supabase/auth";
 
 export function useAdminAuth() {
   const [isAdmin, setIsAdmin] = useState(false);
+  const [adminUser, setAdminUser] = useState<AdminCheckResult | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
+  const syncAdmin = async () => {
+    const res = await checkIsAdmin();
+    console.log("[Auth] Check result:", res);
+    if (res.isAdmin) {
+      console.log(`admin user ....${res.name || res.email}`);
+      setIsAdmin(true);
+      setAdminUser(res);
+    } else {
+      setIsAdmin(false);
+      setAdminUser(null);
+    }
+    setIsLoading(false);
+  };
+
   useEffect(() => {
-    checkIsAdmin().then((res) => {
-      setIsAdmin(res.isAdmin);
-      setIsLoading(false);
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      console.log("[Auth] Current user email:", session?.user?.email || "No session");
+      if (session?.user?.email) syncAdmin();
+      else setIsLoading(false);
     });
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
-      checkIsAdmin().then((res) => setIsAdmin(res.isAdmin));
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {
+      if (session?.user?.email) syncAdmin();
+      else {
+        setIsAdmin(false);
+        setAdminUser(null);
+      }
     });
+
     return () => subscription.unsubscribe();
   }, []);
 
-  return { isAdmin, isLoading };
+  return { isAdmin, adminUser, isLoading };
 }

@@ -3,6 +3,8 @@ import { getProfile } from "@/lib/data/profile";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { ProfileDossier } from "@/components/profile/ProfileDossier";
 
+export const instant = false;
+
 export const metadata: Metadata = buildMetadata({
   title: "السيرة والمسيرة",
   description: "الملف التعريفي للأمين العام حسن الفرحات الجنيدي، النشأة في البغدادية، والدور القيادي في رئاسة الإمارة الجنيدية.",

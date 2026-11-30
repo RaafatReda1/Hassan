@@ -6,6 +6,8 @@ import { HomeHero } from "@/components/home/hero/HomeHero";
 import { HomePillars } from "@/components/home/pillars/HomePillars";
 import { LatestArticles } from "@/components/home/latest-articles/LatestArticles";
 
+export const instant = false;
+
 export default async function HomePage() {
   const [profile, articles] = await Promise.all([
     getProfile(),

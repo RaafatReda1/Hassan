@@ -1,32 +1,41 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
 import { checkIsAdmin } from "@/lib/supabase/auth";
 
 export default function AuthCallbackPage() {
-  const router = useRouter();
-  const [status, setStatus] = useState("جاري التحقق من الصلاحيات...");
+  const [status, setStatus] = useState("جاري التحقق من تسجيل الدخول...");
 
   useEffect(() => {
-    async function handleAuth() {
+    async function processAuth() {
       try {
+        const code = new URLSearchParams(window.location.search).get("code");
+        if (code) {
+          console.log("[Callback] Exchanging code for session...");
+          await supabase.auth.exchangeCodeForSession(code);
+        }
+
         const { data: { session } } = await supabase.auth.getSession();
-        if (session) {
-          const { isAdmin } = await checkIsAdmin();
-          if (isAdmin) {
-            setStatus("تم التحقق بنجاح! جاري تحويلك إلى لوحة التحكم...");
-            router.replace("/admin");
+        if (session?.user?.email) {
+          console.log("[Callback] Logged in email:", session.user.email);
+          const res = await checkIsAdmin();
+          console.log("[Callback] Admin check result:", res);
+          if (res.isAdmin) {
+            console.log(`admin user ....${res.name || res.email}`);
+            setStatus("أهلاً بك! جاري فتح لوحة التحكم...");
+            window.location.href = "/admin";
             return;
           }
         }
-      } catch {}
-      router.replace("/");
+      } catch (err) {
+        console.error("[Callback] Error:", err);
+      }
+      window.location.href = "/";
     }
 
-    handleAuth();
-  }, [router]);
+    processAuth();
+  }, []);
 
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center text-center">

@@ -2,29 +2,33 @@ import { supabase } from "./client";
 
 export interface AdminCheckResult {
   isAdmin: boolean;
-  admin?: { id: string; name: string; email: string; phone?: number } | null;
+  email?: string;
+  name?: string | null;
+  reason?: string;
+  error?: unknown;
 }
 
 export async function checkIsAdmin(): Promise<AdminCheckResult> {
   try {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return { isAdmin: false };
-
-    // 1. Invoke the Supabase Edge Function
-    const { data, error } = await supabase.functions.invoke<AdminCheckResult>("check-admin");
-    if (!error && data && typeof data.isAdmin === "boolean") {
-      return data;
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.user?.email) {
+      return { isAdmin: false, reason: "No active session in browser" };
     }
 
-    // 2. Direct query fallback if Edge Function is pending deployment
-    const { data: admin } = await supabase
-      .from("Admins")
-      .select("id, name, email, phone")
-      .eq("id", user.id)
-      .maybeSingle();
+    const res = await fetch("/api/auth/check-admin", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${session.access_token}`,
+        "Content-Type": "application/json",
+      },
+    });
 
-    return { isAdmin: !!admin, admin: admin ?? null };
-  } catch {
-    return { isAdmin: false };
+    if (res.ok) {
+      return await res.json();
+    }
+
+    return { isAdmin: false, reason: `API returned HTTP ${res.status}` };
+  } catch (err) {
+    return { isAdmin: false, reason: err instanceof Error ? err.message : "Network error" };
   }
 }

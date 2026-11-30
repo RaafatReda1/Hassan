@@ -3,6 +3,8 @@ import { getPublishedArticles } from "@/lib/data/articles";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { ArticleCard } from "@/components/article/article-card/ArticleCard";
 
+export const instant = false;
+
 export const metadata: Metadata = buildMetadata({
   title: "الأخبار والمقالات",
   description:
