@@ -7,6 +7,7 @@ import { checkIsAdmin, type AdminCheckResult } from "@/lib/supabase/auth";
 export function useAdminAuth() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [adminUser, setAdminUser] = useState<AdminCheckResult | null>(null);
+  const [currentUserEmail, setCurrentUserEmail] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   const syncAdmin = async () => {
@@ -25,21 +26,25 @@ export function useAdminAuth() {
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
-      console.log("[Auth] Current user email:", session?.user?.email || "No session");
-      if (session?.user?.email) syncAdmin();
+      const email = session?.user?.email || null;
+      setCurrentUserEmail(email);
+      if (email) syncAdmin();
       else setIsLoading(false);
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {
-      if (session?.user?.email) syncAdmin();
+      const email = session?.user?.email || null;
+      setCurrentUserEmail(email);
+      if (email) syncAdmin();
       else {
         setIsAdmin(false);
         setAdminUser(null);
+        setIsLoading(false);
       }
     });
 
     return () => subscription.unsubscribe();
   }, []);
 
-  return { isAdmin, adminUser, isLoading };
+  return { isAdmin, adminUser, currentUserEmail, isLoading };
 }
