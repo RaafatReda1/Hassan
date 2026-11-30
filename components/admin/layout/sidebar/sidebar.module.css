@@ -1,0 +1,130 @@
+.sidebar {
+  width: 220px;
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  color: rgba(255, 255, 255, 0.7);
+  z-index: 10;
+  padding: 12px 0 12px 12px;
+  overflow: hidden;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sidebar.collapsed { width: 76px; }
+[dir="rtl"] .sidebar { padding: 12px 12px 12px 0; }
+.logoContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 2rem;
+  padding-right: 1rem;
+  height: 52px;
+}
+[dir="rtl"] .logoContainer { padding-right: 0; padding-left: 1rem; }
+.logoWrapper {
+  background: white;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+.sidebar.collapsed .logoWrapper { display: none; }
+.toggleBtn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+.toggleBtn:hover { background: rgba(255, 255, 255, 0.2); transform: scale(1.05); }
+.navMenu { display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 30px 0 0 30px;
+  position: relative;
+  margin-right: -1px;
+  transition: color 0.2s ease;
+  overflow: visible;
+}
+[dir="rtl"] .navItem { border-radius: 0 30px 30px 0; margin-right: 0; margin-left: -1px; }
+.navItem:hover { color: #ffffff; }
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+.label {
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+  z-index: 2;
+}
+.sidebar.collapsed .label { display: none; }
+.navItem.active { color: #006B4F; font-weight: 800; background-color: #f8fafc; }
+:global(.dark) .navItem.active { color: #10b981; background-color: #081219; }
+.navItem.active .icon { scale: 1.25; }
+/* @keyframes shake {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+} */
+.notch {
+  position: absolute;
+  inset: 0;
+  background: #f8fafc;
+  border-radius: 30px 0 0 30px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+:global(.dark) .notch { background: #081219; }
+[dir="rtl"] .notch { border-radius: 0 30px 30px 0; }
+.navItem.active .notch { opacity: 1; visibility: visible; }
+.navItem.active::before {
+  content: ""; position: absolute; top: -20px; right: 0; width: 20px; height: 20px;
+  background: transparent; border-bottom-right-radius: 20px;
+  box-shadow: 10px 10px 0 10px #f8fafc; pointer-events: none;
+}
+.navItem.active::after {
+  content: ""; position: absolute; bottom: -20px; right: 0; width: 20px; height: 20px;
+  background: transparent; border-top-right-radius: 20px;
+  box-shadow: 10px -10px 0 10px #f8fafc; pointer-events: none;
+}
+:global(.dark) .navItem.active::before { box-shadow: 10px 10px 0 10px #081219; }
+:global(.dark) .navItem.active::after { box-shadow: 10px -10px 0 10px #081219; }
+[dir="rtl"] .navItem.active::before {
+  right: auto; left: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 20px;
+  box-shadow: -10px 10px 0 10px #f8fafc;
+}
+[dir="rtl"] .navItem.active::after {
+  right: auto; left: 0; border-top-right-radius: 0; border-top-left-radius: 20px;
+  box-shadow: -10px -10px 0 10px #f8fafc;
+}
+:global(.dark) [dir="rtl"] .navItem.active::before { box-shadow: -10px 10px 0 10px #081219; }
+:global(.dark) [dir="rtl"] .navItem.active::after { box-shadow: -10px -10px 0 10px #081219; }
+.bottomLink {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
