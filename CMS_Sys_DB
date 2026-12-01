@@ -1,0 +1,1001 @@
+يسطا، هنبدأ نبني CMS صغير ومحترم باستخدام **Supabase + React**، بحيث صاحب الموقع يقدر يتحكم في محتوى الموقع بالكامل من لوحة التحكم، من غير ما يحتاج تدخل منك كل مرة.
+
+هقسم لك الموضوع إلى:
+1. SQL Code لإنشاء الجداول.
+2. وظيفة كل جدول.
+3. العمليات (CRUD) المتاحة عليه.
+4. أمثلة عملية لاستخدام الجداول.
+5. إزاي React هيتعامل مع الداتا.
+
+هستخدم أسماء الجداول بـ `snake_case` بدل الـ PascalCase، عشان تبقى متوافقة مع PostgreSQL conventions. والجداول القديمة بتاعتك مش هنلمسها.
+
+# 1. Database Architecture
+
+دي الجداول الجديدة اللي هنعملها:
+
+| Table | Job |
+|---|---|
+| `site_settings` | إعدادات الموقع العامة |
+| `media_assets` | مكتبة الصور والملفات |
+| `pages` | إدارة صفحات الموقع |
+| `page_sections` | إدارة أقسام كل صفحة |
+| `navigation_items` | إدارة روابط Navbar وFooter |
+
+العلاقة بينهم:
+
+```text
+site_settings
+     │
+     ├── Logo
+     ├── Theme
+     ├── Social Links
+     └── Footer Settings
+
+media_assets
+     │
+     ├── Logo
+     ├── Hero Images
+     ├── Gallery Images
+     └── Other Assets
+
+pages
+     │
+     ├── Home
+     │    ├── Hero Section
+     │    ├── About Section
+     │    ├── Statistics Section
+     │    └── Gallery Section
+     │
+     ├── Profile
+     │    ├── Biography
+     │    └── Achievements
+     │
+     └── Clan
+          └── Sections
+
+navigation_items
+     │
+     ├── Header Links
+     └── Footer Links
+```
+
+---
+
+# 2. SQL Code
+
+الكود التالي تقدر تنفذه مباشرة من:
+
+Supabase Dashboard → SQL Editor → New Query.
+
+## A. Media Assets
+
+ده أول جدول هنعمله لأنه مسؤول عن إدارة الصور والملفات.
+
+```sql
+CREATE TABLE public.media_assets (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+
+    file_name TEXT NOT NULL,
+    bucket_id TEXT NOT NULL DEFAULT 'website-media',
+    storage_path TEXT NOT NULL UNIQUE,
+
+    file_type TEXT NOT NULL,
+    mime_type TEXT,
+
+    file_size BIGINT,
+
+    alt_text TEXT,
+
+    width INTEGER,
+    height INTEGER,
+
+    is_public BOOLEAN NOT NULL DEFAULT TRUE,
+
+    uploaded_by UUID REFERENCES auth.users(id)
+        ON DELETE SET NULL,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT valid_file_size
+        CHECK (file_size IS NULL OR file_size >= 0)
+);
+```
+
+### وظيفة الجدول
+
+كل صورة يرفعها العميل هتتسجل هنا.
+
+مثلاً:
+
+| id | file_name | storage_path | file_type |
+|---|---|---|---|
+| 1 | hero.webp | home/hero.webp | image |
+| 2 | profile.png | profile/profile.png | image |
+| 3 | logo.svg | branding/logo.svg | image |
+
+### العمليات المتاحة
+
+- Upload: رفع صورة.
+- Read: عرض الصور.
+- Delete: حذف صورة.
+- Update: تعديل Alt Text أو اسم الملف.
+- Select: اختيار صورة لاستخدامها في Section.
+
+**مهم:** الصور نفسها بتتخزن في Supabase Storage، مش في الجدول.
+
+الجدول بيحتفظ بمعلومات الصورة ومكانها فقط.
+
+---
+
+## B. Site Settings
+
+ده الجدول المسؤول عن إعدادات الموقع العامة.
+
+```sql
+CREATE TABLE public.site_settings (
+    id SMALLINT PRIMARY KEY DEFAULT 1,
+
+    site_name TEXT,
+
+    logo_asset_id BIGINT
+        REFERENCES public.media_assets(id)
+        ON DELETE SET NULL,
+
+    favicon_asset_id BIGINT
+        REFERENCES public.media_assets(id)
+        ON DELETE SET NULL,
+
+    primary_color TEXT DEFAULT '#006B4F',
+    secondary_color TEXT DEFAULT '#D4AF37',
+
+    font_family TEXT DEFAULT 'Tajawal',
+
+    theme JSONB NOT NULL DEFAULT '{}'::jsonb,
+
+    social_links JSONB NOT NULL DEFAULT '{}'::jsonb,
+
+    contact_info JSONB NOT NULL DEFAULT '{}'::jsonb,
+
+    footer_content JSONB NOT NULL DEFAULT '{}'::jsonb,
+
+    default_seo JSONB NOT NULL DEFAULT '{}'::jsonb,
+
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT single_settings_row CHECK (id = 1)
+);
+
+INSERT INTO public.site_settings (id, site_name)
+VALUES (1, 'الموقع الرسمي')
+ON CONFLICT (id) DO NOTHING;
+```
+
+### وظيفة الجدول
+
+تتحكم من خلاله في إعدادات الموقع العامة.
+
+مثلاً:
+
+**Theme:**
+
+```json
+{
+  "primary": "#006B4F",
+  "secondary": "#D4AF37",
+  "background": "#FFFFFF",
+  "text": "#172033",
+  "border_radius": "12px"
+}
+```
+
+**Social Links:**
+
+```json
+{
+  "facebook": "https://facebook.com/example",
+  "instagram": "https://instagram.com/example",
+  "youtube": "https://youtube.com/example"
+}
+```
+
+**Footer Content:**
+
+```json
+{
+  "description": "الموقع الرسمي...",
+  "copyright": "جميع الحقوق محفوظة",
+  "show_social_links": true
+}
+```
+
+### العمليات
+
+| Action | الاستخدام |
+|---|---|
+| SELECT | جلب إعدادات الموقع |
+| UPDATE | تعديل الألوان والخطوط |
+| UPDATE | تغيير اللوجو |
+| UPDATE | تعديل Social Links |
+| UPDATE | تعديل Footer Content |
+
+مش محتاج تعمل INSERT كل مرة، لأن الجدول فيه Row واحدة فقط.
+
+---
+
+## C. Pages
+
+ده المسؤول عن إدارة صفحات الموقع.
+
+```sql
+CREATE TABLE public.pages (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+
+    title TEXT NOT NULL,
+
+    slug TEXT NOT NULL UNIQUE,
+
+    status TEXT NOT NULL DEFAULT 'draft',
+
+    is_homepage BOOLEAN NOT NULL DEFAULT FALSE,
+
+    seo_title TEXT,
+    seo_description TEXT,
+
+    og_image_asset_id BIGINT
+        REFERENCES public.media_assets(id)
+        ON DELETE SET NULL,
+
+    canonical_url TEXT,
+
+    no_index BOOLEAN NOT NULL DEFAULT FALSE,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT valid_page_status
+        CHECK (status IN ('draft', 'published'))
+);
+
+CREATE UNIQUE INDEX one_homepage_only
+ON public.pages (is_homepage)
+WHERE is_homepage = TRUE;
+
+CREATE INDEX pages_status_idx
+ON public.pages(status);
+```
+
+### وظيفة الجدول
+
+كل صفحة في الموقع هتكون Row مستقلة.
+
+مثلاً:
+
+| id | title | slug | status |
+|---|---|---|---|
+| 1 | الرئيسية | home | published |
+| 2 | السيرة الذاتية | profile | published |
+| 3 | ديوان الإمارة | clan | published |
+
+### العمليات
+
+- Create Page.
+- Edit Page.
+- Delete Page.
+- Publish / Unpublish.
+- Change Slug.
+- Edit SEO.
+- Set Homepage.
+
+**ملحوظة:** `slug` هو اللي هتستخدمه في الـ URL.
+
+مثلاً:
+
+```text
+/profile
+/clan
+```
+
+---
+
+## D. Page Sections
+
+ده أهم جدول في المشروع كله.
+
+هو المسؤول عن تخزين محتوى كل Section في كل صفحة.
+
+```sql
+CREATE TABLE public.page_sections (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+
+    page_id BIGINT NOT NULL
+        REFERENCES public.pages(id)
+        ON DELETE CASCADE,
+
+    section_type TEXT NOT NULL,
+
+    title TEXT,
+
+    content JSONB NOT NULL DEFAULT '{}'::jsonb,
+
+    styles JSONB NOT NULL DEFAULT '{}'::jsonb,
+
+    sort_order INTEGER NOT NULL DEFAULT 0,
+
+    is_visible BOOLEAN NOT NULL DEFAULT TRUE,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT valid_section_content
+        CHECK (jsonb_typeof(content) = 'object'),
+
+    CONSTRAINT valid_section_styles
+        CHECK (jsonb_typeof(styles) = 'object')
+);
+
+CREATE INDEX page_sections_page_idx
+ON public.page_sections(page_id);
+
+CREATE INDEX page_sections_order_idx
+ON public.page_sections(page_id, sort_order);
+```
+
+### وظيفة الجدول
+
+تخيل إن عندك الصفحة الرئيسية فيها:
+
+- Hero
+- About
+- Statistics
+- Gallery
+- Articles
+- Contact
+
+كل واحد فيهم بيتخزن كـ Row مستقلة.
+
+مثلاً:
+
+| id | page_id | section_type | sort_order | is_visible |
+|---|---|---|---|---|
+| 1 | 1 | hero | 1 | true |
+| 2 | 1 | about | 2 | true |
+| 3 | 1 | statistics | 3 | true |
+| 4 | 1 | gallery | 4 | false |
+| 5 | 1 | articles | 5 | true |
+
+### طيب إيه هو content؟
+
+هنا المرونة الحقيقية.
+
+كل Section بيكون له JSON مختلف حسب نوعه.
+
+مثلاً Hero:
+
+```json
+{
+  "badge": "الموقع الرسمي",
+
+  "title": "حسن الفرحات الجندي",
+
+  "subtitle": "الأمين العام لرئاسة الإمارة الجنيدية في العراق",
+
+  "description": "نبذة تعريفية عن الشخصية...",
+
+  "background_image": "home/hero-bg.webp",
+
+  "person_image": "profile/person.png",
+
+  "buttons": [
+    {
+      "label": "السيرة والمسيرة",
+      "href": "/profile",
+      "variant": "primary"
+    },
+    {
+      "label": "ديوان الإمارة",
+      "href": "/clan",
+      "variant": "secondary"
+    }
+  ]
+}
+```
+
+أما Gallery:
+
+```json
+{
+  "title": "معرض الصور",
+
+  "description": "مجموعة من الصور...",
+
+  "images": [
+    {
+      "image": "gallery/image-1.webp",
+      "alt": "صورة توضيحية"
+    },
+    {
+      "image": "gallery/image-2.webp",
+      "alt": "صورة أخرى"
+    }
+  ]
+}
+```
+
+### وظيفة styles
+
+دي للتحكم في شكل الـ Section.
+
+```json
+{
+  "background": "#FFFFFF",
+  "text_color": "#172033",
+  "padding_top": "80px",
+  "padding_bottom": "80px",
+  "container_width": "1200px"
+}
+```
+
+مش لازم تسمح للعميل بتغيير كل حاجة في التصميم، ممكن توفر له مجموعة اختيارات جاهزة.
+
+### العمليات
+
+| Action | الاستخدام |
+|---|---|
+| INSERT | إضافة Section جديد |
+| SELECT | عرض الأقسام |
+| UPDATE | تعديل المحتوى |
+| UPDATE | تغيير الصور |
+| UPDATE | تغيير الترتيب |
+| UPDATE | إظهار / إخفاء |
+| DELETE | حذف Section |
+
+---
+
+## E. Navigation Items
+
+ده الجدول المسؤول عن Navbar وFooter Links.
+
+```sql
+CREATE TABLE public.navigation_items (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+
+    label TEXT NOT NULL,
+
+    href TEXT,
+
+    page_id BIGINT
+        REFERENCES public.pages(id)
+        ON DELETE SET NULL,
+
+    location TEXT NOT NULL DEFAULT 'header',
+
+    parent_id BIGINT
+        REFERENCES public.navigation_items(id)
+        ON DELETE CASCADE,
+
+    icon TEXT,
+
+    sort_order INTEGER NOT NULL DEFAULT 0,
+
+    target TEXT NOT NULL DEFAULT '_self',
+
+    is_visible BOOLEAN NOT NULL DEFAULT TRUE,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT valid_navigation_location
+        CHECK (location IN ('header', 'footer')),
+
+    CONSTRAINT valid_navigation_target
+        CHECK (target IN ('_self', '_blank')),
+
+    CONSTRAINT navigation_has_destination
+        CHECK (
+            page_id IS NOT NULL
+            OR NULLIF(TRIM(href), '') IS NOT NULL
+        )
+);
+
+CREATE INDEX navigation_location_idx
+ON public.navigation_items(location, sort_order);
+```
+
+### وظيفة الجدول
+
+مثلاً Navbar:
+
+| label | href | location |
+|---|---|---|
+| الرئيسية | / | header |
+| السيرة الذاتية | /profile | header |
+| ديوان الإمارة | /clan | header |
+
+Footer:
+
+| label | href | location |
+|---|---|---|
+| سياسة الخصوصية | /privacy | footer |
+| تواصل معنا | /contact | footer |
+
+وتقدر تعمل Nested Navigation باستخدام `parent_id`.
+
+مثلاً:
+
+```text
+الرئيسية
+السيرة الذاتية
+ديوان الإمارة
+   ├── تاريخ الإمارة
+   └── الشخصيات
+تواصل معنا
+```
+
+---
+
+# 3. Security (RLS)
+
+دي نقطة مهمة جداً.
+
+إنت عندك جدول `Admins` بالفعل، فهنستخدمه لتحديد مين يقدر يعدل الموقع.
+
+أولاً نعمل Function تتحقق هل المستخدم Admin:
+
+```sql
+CREATE OR REPLACE FUNCTION public.is_admin()
+RETURNS BOOLEAN
+LANGUAGE SQL
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+    SELECT EXISTS (
+        SELECT 1
+        FROM public."Admins"
+        WHERE id = (SELECT auth.uid())
+    );
+$$;
+```
+
+نفعل RLS:
+
+```sql
+ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.media_assets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.pages ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.page_sections ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.navigation_items ENABLE ROW LEVEL SECURITY;
+```
+
+### Admin Policies
+
+```sql
+CREATE POLICY "Admins manage site settings"
+ON public.site_settings
+FOR ALL
+TO authenticated
+USING (public.is_admin())
+WITH CHECK (public.is_admin());
+
+
+CREATE POLICY "Admins manage media"
+ON public.media_assets
+FOR ALL
+TO authenticated
+USING (public.is_admin())
+WITH CHECK (public.is_admin());
+
+
+CREATE POLICY "Admins manage pages"
+ON public.pages
+FOR ALL
+TO authenticated
+USING (public.is_admin())
+WITH CHECK (public.is_admin());
+
+
+CREATE POLICY "Admins manage sections"
+ON public.page_sections
+FOR ALL
+TO authenticated
+USING (public.is_admin())
+WITH CHECK (public.is_admin());
+
+
+CREATE POLICY "Admins manage navigation"
+ON public.navigation_items
+FOR ALL
+TO authenticated
+USING (public.is_admin())
+WITH CHECK (public.is_admin());
+```
+
+### Public Read Policies
+
+الزوار يقدروا يشوفوا المحتوى المنشور فقط.
+
+```sql
+CREATE POLICY "Public read site settings"
+ON public.site_settings
+FOR SELECT
+TO anon, authenticated
+USING (true);
+
+
+CREATE POLICY "Public read published pages"
+ON public.pages
+FOR SELECT
+TO anon, authenticated
+USING (status = 'published');
+
+
+CREATE POLICY "Public read visible sections"
+ON public.page_sections
+FOR SELECT
+TO anon, authenticated
+USING (
+    is_visible = TRUE
+    AND EXISTS (
+        SELECT 1
+        FROM public.pages
+        WHERE pages.id = page_sections.page_id
+        AND pages.status = 'published'
+    )
+);
+
+
+CREATE POLICY "Public read visible navigation"
+ON public.navigation_items
+FOR SELECT
+TO anon, authenticated
+USING (is_visible = TRUE);
+
+
+CREATE POLICY "Public read public media"
+ON public.media_assets
+FOR SELECT
+TO anon, authenticated
+USING (is_public = TRUE);
+```
+
+**مهم:** الـ Policies دي بتفترض إن الـ Admins عندهم صلاحية قراءة جدول `Admins` داخل الـ Function، وإنك بتستخدم Supabase Auth. كمان لازم تتأكد إن صلاحيات الـ GRANT الأساسية متاحة للأدوار المستخدمة.
+
+---
+
+# 4. Supabase Storage
+
+اعمل Bucket اسمه:
+
+`website-media`
+
+ممكن تنشئه من SQL:
+
+```sql
+INSERT INTO storage.buckets (
+    id,
+    name,
+    public,
+    file_size_limit,
+    allowed_mime_types
+)
+VALUES (
+    'website-media',
+    'website-media',
+    TRUE,
+    10485760,
+    ARRAY[
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+        'image/svg+xml'
+    ]
+)
+ON CONFLICT (id) DO NOTHING;
+```
+
+ده بيسمح برفع ملفات لحد 10 MB من الأنواع المحددة.
+
+اعمل Policies:
+
+```sql
+CREATE POLICY "Public read website media"
+ON storage.objects
+FOR SELECT
+TO anon, authenticated
+USING (
+    bucket_id = 'website-media'
+);
+
+
+CREATE POLICY "Admins upload website media"
+ON storage.objects
+FOR INSERT
+TO authenticated
+WITH CHECK (
+    bucket_id = 'website-media'
+    AND public.is_admin()
+);
+
+
+CREATE POLICY "Admins update website media"
+ON storage.objects
+FOR UPDATE
+TO authenticated
+USING (
+    bucket_id = 'website-media'
+    AND public.is_admin()
+)
+WITH CHECK (
+    bucket_id = 'website-media'
+    AND public.is_admin()
+);
+
+
+CREATE POLICY "Admins delete website media"
+ON storage.objects
+FOR DELETE
+TO authenticated
+USING (
+    bucket_id = 'website-media'
+    AND public.is_admin()
+);
+```
+
+خلي بالك: الـ Bucket هنا Public، يعني أي حد يقدر يشوف الصور اللي فيه. متستخدموش لتخزين مستندات خاصة.
+
+---
+
+# 5. How to use the database?
+
+دلوقتي نطبق مثال حقيقي.
+
+تخيل إن العميل دخل Dashboard وعايز يغير الـ Hero Section.
+
+### Step 1: Get Homepage
+
+```sql
+SELECT *
+FROM public.pages
+WHERE slug = 'home'
+AND status = 'published';
+```
+
+### Step 2: Get Homepage Sections
+
+```sql
+SELECT *
+FROM public.page_sections
+WHERE page_id = 1
+AND is_visible = TRUE
+ORDER BY sort_order ASC;
+```
+
+### Step 3: Update Hero Content
+
+```sql
+UPDATE public.page_sections
+SET content = jsonb_set(
+    content,
+    '{title}',
+    '"حسن الفرحات الجندي - الموقع الرسمي"'::jsonb
+),
+updated_at = NOW()
+WHERE id = 1;
+```
+
+### Step 4: Hide Gallery
+
+```sql
+UPDATE public.page_sections
+SET is_visible = FALSE
+WHERE id = 4;
+```
+
+### Step 5: Change Section Order
+
+```sql
+UPDATE public.page_sections
+SET sort_order = 1
+WHERE id = 3;
+```
+
+### Step 6: Add New Section
+
+```sql
+INSERT INTO public.page_sections (
+    page_id,
+    section_type,
+    title,
+    content,
+    sort_order
+)
+VALUES (
+    1,
+    'contact',
+    'Contact Section',
+    '{
+        "title": "تواصل معنا",
+        "description": "يسعدنا تواصلكم معنا"
+    }'::jsonb,
+    6
+);
+```
+
+---
+
+# 6. React Architecture
+
+هنا بقى الجزء اللي هيربط كل ده ببعضه.
+
+أنا أرشح تقسم الـ Frontend بالشكل ده:
+
+```text
+src/
+│
+├── components/
+│   │
+│   └── sections/
+│       ├── HeroSection.jsx
+│       ├── AboutSection.jsx
+│       ├── StatisticsSection.jsx
+│       ├── GallerySection.jsx
+│       ├── ArticlesSection.jsx
+│       └── ContactSection.jsx
+│
+├── pages/
+│   ├── DynamicPage.jsx
+│   └── ProfilePage.jsx
+│
+├── admin/
+│   │
+│   ├── pages/
+│   │   ├── PagesManager.jsx
+│   │   └── PageEditor.jsx
+│   │
+│   ├── sections/
+│   │   ├── SectionManager.jsx
+│   │   └── SectionEditor.jsx
+│   │
+│   ├── media/
+│   │   └── MediaLibrary.jsx
+│   │
+│   └── settings/
+│       └── SiteSettings.jsx
+│
+└── lib/
+    └── supabase.js
+```
+
+## Dynamic Section Renderer
+
+ده المسؤول عن عرض الأقسام بناءً على البيانات القادمة من Supabase.
+
+```jsx
+const sectionComponents = {
+  hero: HeroSection,
+  about: AboutSection,
+  statistics: StatisticsSection,
+  gallery: GallerySection,
+  articles: ArticlesSection,
+  contact: ContactSection,
+};
+
+function DynamicPage({ sections }) {
+  return (
+    <>
+      {sections
+        .filter(section => section.is_visible)
+        .sort((a, b) => a.sort_order - b.sort_order)
+        .map(section => {
+          const Component =
+            sectionComponents[section.section_type];
+
+          if (!Component) return null;
+
+          return (
+            <Component
+              key={section.id}
+              content={section.content}
+              styles={section.styles}
+            />
+          );
+        })}
+    </>
+  );
+}
+```
+
+مثلاً لو Supabase رجع:
+
+```json
+{
+  "section_type": "hero",
+  "content": {
+    "title": "حسن الفرحات الجندي"
+  }
+}
+```
+
+React هيعرف إنه محتاج يعرض `HeroSection`.
+
+---
+
+# 7. نقطة مهمة جداً: إيه اللي العميل يقدر يتحكم فيه؟
+
+خلينا نفرق بين حاجتين:
+
+| العميل يقدر يتحكم فيه | إنت اللي بتبنيه |
+|---|---|
+| Section Title | Section Component |
+| Description | Layout Structure |
+| Images | Animations |
+| Buttons | Component Logic |
+| Background Color | Responsive Logic |
+| Section Visibility | Functionality |
+| Section Order | Allowed Section Types |
+| SEO Data | Rendering Engine |
+
+بمعنى إن العميل بيتحكم في المحتوى والتخصيصات اللي إنت بتسمح بيها، مش بيعيد برمجة الموقع.
+
+---
+
+# 8. نصيحتي الأخيرة: حاجتين أضيفهم قبل ما تبدأ
+
+### 1. Draft & Preview System
+
+متخليش أي تعديل يعرض مباشرة على الموقع.
+
+الأفضل تضيف نظام نسخ:
+
+```text
+Published Version
+       │
+       └── Current Website
+
+Draft Version
+       │
+       └── Admin Preview
+```
+
+ممكن تنفذه بعدين باستخدام جدول `page_revisions` أو نظام منفصل للـ Draft Sections.
+
+### 2. Dynamic Forms
+
+متعملش Form واحدة لكل أنواع الأقسام.
+
+اعمل Form منفصلة لكل نوع:
+
+```text
+SectionEditor
+    │
+    ├── HeroEditor
+    ├── AboutEditor
+    ├── StatisticsEditor
+    ├── GalleryEditor
+    └── ContactEditor
+```
+
+لأن كل Section له حقول مختلفة.
+
+---
+
+## ترتيب التنفيذ اللي أنصحك بيه
+
+| المرحلة | المهمة |
+|---|---|
+| 1 | إنشاء الجداول والـ RLS |
+| 2 | تجهيز Supabase Storage |
+| 3 | بناء Media Library |
+| 4 | بناء Pages Manager |
+| 5 | بناء Section Manager |
+| 6 | بناء Dynamic Renderer |
+| 7 | بناء Site Settings |
+| 8 | بناء Preview & Publishing |
+| 9 | ربط SEO بالصفحات |
+
+**وأهم قرار معماري:** خلي `Articles` و`Categories` و`Profile` جداول مستقلة زي ما هم، ومتدخلهمش جوه `page_sections` كبيانات متكررة. الـ Sections ممكن تستدعي بياناتهم وتعرضها، لكن مصدر الحقيقة يفضل الجداول الأصلية.
+
+بالشكل ده هتكون بتبني CMS حقيقي، مش مجرد Dashboard بتعدل شوية نصوص وصور. 💪
