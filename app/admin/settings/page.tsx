@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { fetchSiteSettings } from "@/lib/data/settings";
+import { SiteSettingsManager } from "@/components/admin/settings/SiteSettingsManager";
 
 export const instant = false;
 
@@ -6,16 +8,16 @@ export const metadata: Metadata = {
   title: "إعدادات الموقع | لوحة التحكم",
 };
 
-export default function AdminSettingsPage() {
+export default async function AdminSettingsPage() {
+  const settings = await fetchSiteSettings();
+
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-black text-slate-900 dark:text-white">إعدادات الموقع والهوية</h2>
-        <p className="text-xs text-slate-500">إدارة الشعار، الألوان، وروابط التواصل الاجتماعي.</p>
+        <h2 className="text-xl font-black text-slate-900 dark:text-white">إعدادات الموقع العامة</h2>
+        <p className="text-xs text-slate-500">التحكم في اسم الموقع، الألوان الرئيسية، وحسابات التواصل الاجتماعي الرسمية.</p>
       </div>
-      <div className="rounded-2xl border border-slate-200/80 bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900/60">
-        <p className="text-sm font-bold text-slate-600 dark:text-slate-300">جاري ربط واجهة إعدادات الموقع...</p>
-      </div>
+      <SiteSettingsManager initialSettings={settings} />
     </div>
   );
 }
