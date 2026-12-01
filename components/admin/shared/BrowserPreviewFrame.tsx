@@ -35,7 +35,7 @@ export function BrowserPreviewFrame({ urlPath = "", actions, children }: Props) 
         </div>
       </div>
       <div className="flex justify-center p-2 sm:p-4">
-        <div className={`w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-[#fafbfc] shadow-md transition-all duration-300 dark:border-slate-800 dark:bg-[#050811] ${viewport === "mobile" ? "max-w-[390px]" : "max-w-full"}`}>
+        <div className={`@container w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-[#fafbfc] shadow-md transition-all duration-300 dark:border-slate-800 dark:bg-[#050811] ${viewport === "mobile" ? "max-w-[390px]" : "max-w-full"}`}>
           {children}
         </div>
       </div>

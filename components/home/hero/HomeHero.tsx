@@ -17,22 +17,21 @@ export function HomeHero({ profile, heroConfig }: HeroProps) {
     >
       {hasCover && <img src={cfg.coverImage} alt="غلاف الموقع" className="pointer-events-none absolute inset-0 h-full w-full object-cover" />}
       {hasCover && <div style={{ opacity: cfg.coverOverlay / 100 }} className="pointer-events-none absolute inset-0 bg-slate-950" />}
-      {cfg.layoutMode === "free" ? (
-        <div className="relative z-10 min-h-[500px] w-full">
+      {cfg.layoutMode === "free" && (
+        <div className="relative z-10 hidden min-h-[500px] w-full md:block">
           <div style={{ left: `${cfg.positions.text.x}%`, top: `${cfg.positions.text.y}%`, transform: "translate(-50%, -50%)" }} className="absolute max-w-xl"><HeroTextContent config={cfg} /></div>
           {cfg.showHeroImage && <div style={{ left: `${cfg.positions.image.x}%`, top: `${cfg.positions.image.y}%`, transform: "translate(-50%, -50%)" }} className="absolute"><HeroPortrait config={cfg} /></div>}
           {cfg.showCta && <div style={{ left: `${cfg.positions.cta.x}%`, top: `${cfg.positions.cta.y}%`, transform: "translate(-50%, -50%)" }} className="absolute"><HeroCtaButtons config={cfg} /></div>}
         </div>
-      ) : (
-        <div className={`relative z-10 flex flex-col-reverse items-center justify-between gap-10 lg:gap-16 ${dirCls}`}>
-          <div className={`flex flex-1 flex-col space-y-6 ${cfg.preset === "centered" ? "items-center text-center" : "text-right"}`}>
-            <HeroTextContent config={cfg} />
-            {!hasCover && cfg.textColor !== "light" && <HeroCredentials items={profile.credentials} />}
-            <HeroCtaButtons config={cfg} />
-          </div>
-          <HeroPortrait config={cfg} />
-        </div>
       )}
+      <div className={`relative z-10 flex flex-col-reverse items-center justify-between gap-10 lg:gap-16 ${dirCls} ${cfg.layoutMode === "free" ? "md:hidden" : ""}`}>
+        <div className={`flex flex-1 flex-col space-y-6 ${cfg.preset === "centered" ? "items-center text-center" : "text-right"}`}>
+          <HeroTextContent config={cfg} />
+          {!hasCover && cfg.textColor !== "light" && <HeroCredentials items={profile.credentials} />}
+          <HeroCtaButtons config={cfg} />
+        </div>
+        <HeroPortrait config={cfg} />
+      </div>
     </section>
   );
 }
