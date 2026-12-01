@@ -6,6 +6,8 @@ import type { SiteSettings } from "@/types/cms";
 import { updateSiteSettings } from "@/lib/data/settings";
 import { SettingsSectionGeneral } from "./SettingsSectionGeneral";
 import { SettingsSectionSocial } from "./SettingsSectionSocial";
+import { ThemeLivePreview } from "./ThemeLivePreview";
+import { ThemePresetPicker } from "./ThemePresetPicker";
 
 export function SiteSettingsManager({ initialSettings }: { initialSettings: SiteSettings }) {
   const [siteName, setSiteName] = useState(initialSettings.site_name || "");
@@ -21,27 +23,23 @@ export function SiteSettingsManager({ initialSettings }: { initialSettings: Site
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
-    await updateSiteSettings({
-      site_name: siteName,
-      primary_color: primaryColor,
-      secondary_color: secondaryColor,
-      social_links: { ...initialSettings.social_links, facebook, telegram },
-      contact_info: { ...initialSettings.contact_info, phone, address },
-    });
+    await updateSiteSettings({ site_name: siteName, primary_color: primaryColor, secondary_color: secondaryColor, social_links: { ...initialSettings.social_links, facebook, telegram }, contact_info: { ...initialSettings.contact_info, phone, address } });
     setSaving(false);
     setSavedSuccess(true);
     setTimeout(() => setSavedSuccess(false), 3000);
   };
 
   return (
-    <form onSubmit={handleSave} className="space-y-6">
+    <form onSubmit={handleSave} className="space-y-5">
+      <ThemeLivePreview siteName={siteName} primaryColor={primaryColor} secondaryColor={secondaryColor} phone={phone} address={address} />
+      <ThemePresetPicker primaryColor={primaryColor} onSelect={(p, s) => { setPrimaryColor(p); setSecondaryColor(s); }} />
       <SettingsSectionGeneral siteName={siteName} setSiteName={setSiteName} primaryColor={primaryColor} setPrimaryColor={setPrimaryColor} secondaryColor={secondaryColor} setSecondaryColor={setSecondaryColor} />
       <SettingsSectionSocial facebook={facebook} setFacebook={setFacebook} telegram={telegram} setTelegram={setTelegram} phone={phone} setPhone={setPhone} address={address} setAddress={setAddress} />
-      <div className="flex items-center justify-end gap-3 pt-2">
-        {savedSuccess && <span className="text-xs font-bold text-emerald-600 flex items-center gap-1"><Check size={14} /> تم حفظ الإعدادات بنجاح</span>}
-        <button disabled={saving} type="submit" className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-6 py-2.5 text-xs font-bold text-white hover:bg-emerald-800 cursor-pointer shadow-xs">
+      <div className="flex items-center justify-end gap-3 pt-1">
+        {savedSuccess && <span className="flex items-center gap-1 text-xs font-black text-emerald-600"><Check size={14} /> تم حفظ الإعدادات والألوان بنجاح!</span>}
+        <button disabled={saving} type="submit" className="inline-flex items-center gap-2 rounded-2xl bg-emerald-700 px-6 py-3 text-xs font-black text-white shadow-md hover:bg-emerald-800 cursor-pointer">
           {saving ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} />}
-          <span>{saving ? "جاري الحفظ..." : "حفظ الإعدادات"}</span>
+          <span>{saving ? "جاري الحفظ..." : "حفظ الإعدادات والألوان"}</span>
         </button>
       </div>
     </form>
