@@ -11,9 +11,10 @@ export function HomeHero({ profile, heroConfig }: HeroProps) {
 
   return (
     <section
+      id="section-hero"
       aria-label="التعريف بالأمين العام"
       style={customBg ? { backgroundColor: hasCover ? "#03231c" : cfg.bgColor } : undefined}
-      className={`animate-luxury-fade relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800 ${customBg ? "my-4 rounded-3xl p-8 sm:p-12 shadow-lg" : "pb-16 pt-8"}`}
+      className={`animate-luxury-fade scroll-mt-24 relative overflow-hidden border-b border-slate-200/80 target:ring-4 target:ring-emerald-500/60 dark:border-slate-800 ${customBg ? "my-4 rounded-3xl p-8 sm:p-12 shadow-lg" : "pb-16 pt-8"}`}
     >
       {hasCover && <img src={cfg.coverImage} alt="غلاف الموقع" className="pointer-events-none absolute inset-0 h-full w-full object-cover" />}
       {hasCover && <div style={{ opacity: cfg.coverOverlay / 100 }} className="pointer-events-none absolute inset-0 bg-slate-950" />}

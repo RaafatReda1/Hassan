@@ -5,7 +5,7 @@ import type { LatestArticlesProps } from "./types";
 
 export function LatestArticles({ articles }: LatestArticlesProps) {
   return (
-    <section aria-labelledby="latest-articles-heading" className="py-12">
+    <section id="section-articles" aria-labelledby="latest-articles-heading" className="scroll-mt-24 rounded-3xl py-12 target:ring-4 target:ring-emerald-500/60">
       <div className="mb-10 flex items-center justify-between border-b border-slate-200 pb-6 dark:border-slate-800">
         <div>
           <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-800 dark:text-emerald-400">

@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import { UploadCloud, FolderOpen, Trash2, Loader2 } from "lucide-react";
 import { uploadMediaFile, getMediaUrl } from "@/lib/data/media-actions";
+import { SmartImage } from "@/components/ui/SmartImage";
 import { MediaPickerModal } from "./MediaPickerModal";
 
 interface Props {
@@ -43,7 +44,7 @@ export function ImageDropzone({ label, value, onChange, hint }: Props) {
         {uploading ? (
           <div className="flex flex-col items-center gap-1 py-2 text-emerald-700"><Loader2 size={22} className="animate-spin" /><span className="text-xs font-bold">جاري الرفع...</span></div>
         ) : value ? (
-          <div className="relative w-full overflow-hidden rounded-xl"><img src={value} alt={label} className="mx-auto max-h-28 w-full rounded-xl object-cover" /><button type="button" onClick={(e) => { e.stopPropagation(); onChange(""); }} className="absolute top-2 end-2 flex items-center gap-1 rounded-lg bg-rose-600 px-2 py-1 text-[11px] font-bold text-white shadow cursor-pointer"><Trash2 size={12} /> حذف</button></div>
+          <div className="relative w-full overflow-hidden rounded-xl"><SmartImage src={value} alt={label} className="h-36 w-full rounded-xl" /><button type="button" onClick={(e) => { e.stopPropagation(); onChange(""); }} className="absolute top-2 end-2 z-20 flex items-center gap-1 rounded-lg bg-rose-600 px-2 py-1 text-[11px] font-bold text-white shadow cursor-pointer"><Trash2 size={12} /> حذف</button></div>
         ) : (
           <div className="flex flex-col items-center gap-1 py-1 text-slate-500"><UploadCloud size={24} className="text-emerald-600" /><p className="text-xs font-bold text-slate-700 dark:text-slate-200">اسحب الصورة هنا أو اضغط للاختيار</p>{hint && <p className="text-[10px] text-slate-400">{hint}</p>}</div>
         )}

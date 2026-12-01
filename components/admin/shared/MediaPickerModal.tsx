@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { X, Image as ImageIcon } from "lucide-react";
 import { fetchMediaAssets } from "@/lib/data/media";
 import { getMediaUrl } from "@/lib/data/media-actions";
+import { SmartImage } from "@/components/ui/SmartImage";
 import type { MediaAsset } from "@/types/cms";
 
 interface Props {
@@ -40,7 +41,7 @@ export function MediaPickerModal({ onSelect, onClose }: Props) {
               const url = getMediaUrl(asset.storage_path);
               return (
                 <button key={asset.id} type="button" onClick={() => { onSelect(url); onClose(); }} className="group overflow-hidden rounded-2xl border-2 border-slate-200 bg-slate-50 text-start transition hover:border-emerald-600 dark:border-slate-800 dark:bg-slate-800 cursor-pointer">
-                  <img src={url} alt={asset.alt_text || asset.file_name} className="aspect-video w-full object-cover transition group-hover:scale-105" />
+                  <SmartImage src={url} alt={asset.alt_text || asset.file_name} className="aspect-video w-full" imgClassName="transition group-hover:scale-105" />
                   <p className="truncate px-2 py-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-200">{asset.file_name}</p>
                 </button>
               );

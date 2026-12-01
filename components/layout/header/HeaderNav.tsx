@@ -1,11 +1,33 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { supabase } from "@/lib/supabase/client";
 import { headerNavLinks } from "./types";
 
+const CORE_SLUGS = new Set(["home", "profile", "clan", "news", "contact"]);
+
 export function HeaderNav() {
+  const [links, setLinks] = useState(headerNavLinks);
+
+  useEffect(() => {
+    supabase
+      .from("pages")
+      .select("title, slug")
+      .eq("status", "published")
+      .then(({ data }) => {
+        if (!data) return;
+        const extra = data
+          .filter((p) => !CORE_SLUGS.has(p.slug))
+          .map((p) => ({ label: p.title, href: `/${p.slug}` }));
+        if (extra.length > 0) setLinks([...headerNavLinks, ...extra]);
+      });
+  }, []);
+
   return (
     <nav aria-label="القائمة الرئيسية" className="hidden lg:block">
       <ul className="flex items-center gap-1.5 text-sm font-bold">
-        {headerNavLinks.map((link) => (
+        {links.map((link) => (
           <li key={link.href}>
             <Link
               href={link.href}
