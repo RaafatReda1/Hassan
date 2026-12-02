@@ -14,14 +14,6 @@ export function FooterLinks() {
           </Link>
         </li>
       ))}
-      <li>
-        <Link
-          href="/sitemap.xml"
-          className="hover:text-emerald-700 dark:hover:text-emerald-400 hover:underline"
-        >
-          خريطة الموقع
-        </Link>
-      </li>
     </ul>
   );
 }

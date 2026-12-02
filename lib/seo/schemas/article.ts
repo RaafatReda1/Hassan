@@ -14,8 +14,8 @@ export function generateArticleSchema(article: Article) {
     headline: article.seo_title || article.title,
     description: article.seo_description || article.content.slice(0, 160),
     image: [article.imgs_url.cover],
-    datePublished: article.created_at,
-    dateModified: article.is_edited?.updated_at || article.created_at,
+    datePublished: article.previewed_publish_date || article.created_at,
+    dateModified: article.edit_metadata?.last_edited_at || article.is_edited?.updated_at || article.previewed_publish_date || article.created_at,
     author: {
       "@type": "Person",
       "@id": `${siteConfig.url}/#person`,

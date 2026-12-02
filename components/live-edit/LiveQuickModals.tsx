@@ -6,6 +6,7 @@ import { X, FileText, BarChart3 } from "lucide-react";
 import { useLiveEdit } from "./LiveEditContext";
 import { CreatePageModal } from "@/components/admin/pages/CreatePageModal";
 import { ArticleEditorModal } from "@/components/admin/articles/ArticleEditorModal";
+import { LogoSettingsCard } from "@/components/admin/settings/LogoSettingsCard";
 import { createCmsSection } from "@/lib/data/cms-create";
 import { saveAdminArticle } from "@/lib/data/articles-mutations";
 import { categories } from "@/lib/data/categories";
@@ -19,19 +20,21 @@ export function LiveQuickModals() {
   if (!ctx?.isAdmin || !ctx.quickModal) return null;
   const pageSlug = !pathname || pathname === "/" ? "home" : decodeURIComponent(pathname.replace(/^\//, "").split("/")[0]);
 
-  if (ctx.quickModal === "page") {
-    return <CreatePageModal onClose={() => ctx.setQuickModal(null)} onCreated={(p) => { ctx.setQuickModal(null); router.push(`/${p.slug}`); }} />;
-  }
-
-  if (ctx.quickModal === "article") {
-    return <ArticleEditorModal article={{}} categories={categories} onClose={() => ctx.setQuickModal(null)} onSave={async (art) => { await saveAdminArticle(art); ctx.setQuickModal(null); router.refresh(); }} />;
+  if (ctx.quickModal === "page") return <CreatePageModal onClose={() => ctx.setQuickModal(null)} onCreated={(p) => { ctx.setQuickModal(null); router.push(`/${p.slug}`); }} />;
+  if (ctx.quickModal === "article") return <ArticleEditorModal article={{}} categories={categories} onClose={() => ctx.setQuickModal(null)} onSave={async (art) => { await saveAdminArticle(art); ctx.setQuickModal(null); router.refresh(); }} />;
+  if (ctx.quickModal === "logo") {
+    return (
+      <div onClick={() => ctx.setQuickModal(null)} className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+        <div onClick={(e) => e.stopPropagation()} className="relative w-full max-w-xl">
+          <button type="button" onClick={() => ctx.setQuickModal(null)} className="absolute top-3 end-3 z-10 rounded-lg bg-slate-100 p-1.5 text-slate-500 hover:bg-slate-200 cursor-pointer"><X size={15} /></button>
+          <LogoSettingsCard onSaved={() => setTimeout(() => ctx.setQuickModal(null), 900)} />
+        </div>
+      </div>
+    );
   }
 
   const addSec = async (type: string, title: string) => {
-    setBusy(true);
-    const res = await createCmsSection(pageSlug, type, title, 10);
-    setBusy(false);
-    ctx.setQuickModal(null);
+    setBusy(true); const res = await createCmsSection(pageSlug, type, title, 10); setBusy(false); ctx.setQuickModal(null);
     if (res.section) { ctx.setEditMode(true); router.refresh(); }
   };
 

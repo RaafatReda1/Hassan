@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     template: siteConfig.titleTemplate,
   },
   description: siteConfig.description,
+  icons: { icon: "/HeroImg.png", apple: "/HeroImg.png" },
   verification: { google: siteConfig.verification.google },
 };
 

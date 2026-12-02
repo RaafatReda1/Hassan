@@ -2,7 +2,7 @@
   display: flex;
   height: 100vh;
   width: 100vw;
-  background-color: #03231c;
+  background-color: var(--site-primary, #03231c);
   overflow: hidden;
 }
 
@@ -10,7 +10,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  background-color: #f8fafc;
+  background-color: var(--admin-surface, #f8fafc);
   border-radius: 40px 0 0 40px;
   margin: 10px 0 10px 0;
   overflow: hidden;
@@ -18,18 +18,9 @@
   box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
 }
 
-:global(.dark) .mainContainer {
-  background-color: #081219;
-  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
-}
-
 [dir="rtl"] .mainContainer {
   border-radius: 0 40px 40px 0;
   box-shadow: 10px 0 30px rgba(0, 0, 0, 0.2);
-}
-
-:global(.dark) [dir="rtl"] .mainContainer {
-  box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
 }
 
 .contentArea {
