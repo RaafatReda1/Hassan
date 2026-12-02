@@ -20,6 +20,7 @@ export async function getHeroConfig(profile?: Profile): Promise<HeroConfig> {
       return {
         ...base,
         ...c,
+        fullWidth: c.fullWidth ?? (c.bgMode === "cover"),
         primaryCta: { ...base.primaryCta, ...(c.primaryCta || {}) },
         secondaryCta: { ...base.secondaryCta, ...(c.secondaryCta || {}) },
         positions: { ...base.positions, ...(c.positions || {}) },

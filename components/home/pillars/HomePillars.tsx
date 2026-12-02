@@ -1,10 +1,9 @@
 import type { CMSSection } from "@/types/cms";
-import { CrestIcon } from "@/components/ui/icons/CrestIcon";
 import { PillarCard } from "./PillarCard";
 import { DEFAULT_PILLARS_DATA, type PillarData } from "./data";
+import { renderPillarIcon } from "./pillar-icons";
 
 export function HomePillars({ section }: { section?: CMSSection }) {
-  if (section && !section.is_visible) return null;
   const c = section?.content || {};
   const bg = section?.styles?.background;
   const isLight = Boolean(section?.styles?.isLight);
@@ -12,7 +11,7 @@ export function HomePillars({ section }: { section?: CMSSection }) {
   const items = raw.map((p, idx) => ({
     ...p,
     number: p.number || `0${idx + 1}`,
-    icon: <CrestIcon className="h-6 w-6" />,
+    icon: renderPillarIcon(p.iconKey, "h-6 w-6"),
   }));
 
   return (

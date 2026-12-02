@@ -1,18 +1,18 @@
 "use client";
 
+import { useState } from "react";
 import { Plus, X } from "lucide-react";
 import type { CMSSection } from "@/types/cms";
 import { DEFAULT_PILLARS_DATA, type PillarData } from "@/components/home/pillars/data";
-import { CrestIcon } from "@/components/ui/icons/CrestIcon";
+import { renderPillarIcon } from "@/components/home/pillars/pillar-icons";
 import { InlineEditableText } from "@/components/admin/shared/InlineEditableText";
 import { SectionStyleBar } from "./SectionStyleBar";
+import { IconPickerPopover } from "./IconPickerPopover";
 
-interface Props {
-  section: CMSSection;
-  onChange: (next: CMSSection) => void;
-}
+interface Props { section: CMSSection; onChange: (next: CMSSection) => void; }
 
 export function SectionPillarsPreview({ section, onChange }: Props) {
+  const [openIconIdx, setOpenIconIdx] = useState<number | null>(null);
   const bg = section.styles?.background || "#fafbfc";
   const isLight = Boolean(section.styles?.isLight);
   const c = section.content || {};
@@ -20,10 +20,10 @@ export function SectionPillarsPreview({ section, onChange }: Props) {
 
   const setItems = (nextItems: PillarData[]) => onChange({ ...section, content: { ...c, items: nextItems } });
   const patchItem = (idx: number, key: keyof PillarData, val: string) => setItems(items.map((it, i) => (i === idx ? { ...it, [key]: val } : it)));
-  const addItem = () => setItems([...items, { number: `0${items.length + 1}`, title: "قطاع قيادي جديد", subtitle: "الأمانة العامة", description: "اضغط هنا لكتابة وصف القطاع والمهام...", href: "/clan", badge: "قسم جديد" }]);
+  const addItem = () => setItems([...items, { number: `0${items.length + 1}`, title: "قطاع قيادي جديد", subtitle: "الأمانة العامة", description: "اضغط هنا لكتابة وصف القطاع والمهام...", href: "/clan", badge: "قسم جديد", iconKey: "star" }]);
 
   return (
-    <div>
+    <div onClick={() => setOpenIconIdx(null)}>
       <SectionStyleBar bg={bg} isLight={isLight} onChangeBg={(background, light) => onChange({ ...section, styles: { ...section.styles, background, isLight: light } })} />
       <div style={{ backgroundColor: bg }} className={`p-6 sm:p-8 space-y-6 transition-colors ${isLight ? "text-white" : "text-slate-900"}`}>
         <div className="space-y-1.5 text-center">
@@ -34,8 +34,11 @@ export function SectionPillarsPreview({ section, onChange }: Props) {
           {items.map((item, idx) => (
             <div key={idx} className={`group relative rounded-3xl border p-6 shadow-xs space-y-3 ${isLight ? "border-white/20 bg-white/10" : "border-slate-200 bg-white"}`}>
               {items.length > 1 && <button type="button" onClick={() => setItems(items.filter((_, i) => i !== idx))} title="حذف البطاقة" className="absolute top-3 end-3 rounded-full bg-rose-600 p-1 text-white opacity-0 shadow transition group-hover:opacity-100 cursor-pointer"><X size={12} /></button>}
-              <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800"><CrestIcon className="h-5 w-5" /></span>
+              <div className="relative flex items-center justify-between">
+                <button type="button" onClick={(e) => { e.stopPropagation(); setOpenIconIdx(openIconIdx === idx ? null : idx); }} title="اضغط لتغيير الأيقونة" className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-emerald-200 bg-emerald-50 text-emerald-800 transition hover:scale-105 hover:border-emerald-600 cursor-pointer">
+                  {renderPillarIcon(item.iconKey, "h-5 w-5")}
+                </button>
+                {openIconIdx === idx && <IconPickerPopover selected={item.iconKey} onPick={(k) => { patchItem(idx, "iconKey", k); setOpenIconIdx(null); }} onClose={() => setOpenIconIdx(null)} />}
                 <InlineEditableText value={item.badge} onChange={(v) => patchItem(idx, "badge", v)} className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold text-slate-800" />
               </div>
               <InlineEditableText value={item.title} onChange={(v) => patchItem(idx, "title", v)} className="block text-xl font-black" />

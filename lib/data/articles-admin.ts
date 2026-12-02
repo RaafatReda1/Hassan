@@ -9,14 +9,16 @@ export async function fetchAdminArticles(): Promise<Article[]> {
       .from("Articles")
       .select("*, category:Categories(*)")
       .order("created_at", { ascending: false });
-    if (!error && data && data.length > 0) return data as Article[];
+    if (!error && data && data.length > 0) {
+      return (data as Article[]).map((a) => ({ ...a, slug: a.slug || String(a.id) }));
+    }
   } catch {}
   return mockArticles;
 }
 
 export async function fetchAdminCategories(): Promise<Category[]> {
   try {
-    const { data, error } = await supabase.from("Categories").select("*").order("name");
+    const { data, error } = await supabase.from("Categories").select("*").order("id");
     if (!error && data && data.length > 0) return data as Category[];
   } catch {}
   return defaultCategories;

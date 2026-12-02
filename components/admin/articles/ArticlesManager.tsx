@@ -10,15 +10,17 @@ import { saveAdminArticle, deleteAdminArticle, toggleArticlePublish } from "@/li
 export function ArticlesManager({ initialArticles, categories }: { initialArticles: Article[]; categories: Category[] }) {
   const [articles, setArticles] = useState<Article[]>(initialArticles);
   const [search, setSearch] = useState("");
+  const [err, setErr] = useState("");
   const [modalItem, setModalItem] = useState<Partial<Article> | null | undefined>(undefined);
 
   const filtered = articles.filter((a) => a.title.toLowerCase().includes(search.toLowerCase()));
 
   const handleSave = async (art: Partial<Article>) => {
-    await saveAdminArticle(art);
-    const cat = categories.find((c) => c.id === art.cat_id);
-    if (art.id) setArticles((prev) => prev.map((a) => (a.id === art.id ? { ...a, ...art, category: cat || a.category } as Article : a)));
-    else setArticles((prev) => [{ ...art, id: Date.now(), created_at: new Date().toISOString(), category: cat } as Article, ...prev]);
+    setErr("");
+    const res = await saveAdminArticle(art);
+    if (!res.ok || !res.saved) { setErr(res.error || "تعذر حفظ المقال"); return; }
+    if (art.id && articles.some((a) => a.id === res.saved!.id)) setArticles((p) => p.map((a) => (a.id === res.saved!.id ? res.saved! : a)));
+    else setArticles((p) => [res.saved!, ...p]);
     setModalItem(undefined);
   };
 
@@ -35,6 +37,7 @@ export function ArticlesManager({ initialArticles, categories }: { initialArticl
 
   return (
     <div className="space-y-5">
+      {err && <p className="rounded-2xl bg-rose-50 px-4 py-2.5 text-xs font-black text-rose-700">{err}</p>}
       <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
         <div className="relative w-full sm:w-80">
           <Search size={15} className="absolute start-3.5 top-3 text-slate-400" />
@@ -42,9 +45,7 @@ export function ArticlesManager({ initialArticles, categories }: { initialArticl
         </div>
         <button onClick={() => setModalItem({})} type="button" className="inline-flex items-center justify-center gap-2 self-stretch rounded-2xl bg-[#03231c] px-5 py-2.5 text-xs font-black text-white shadow-sm hover:bg-emerald-900 sm:self-auto cursor-pointer"><Plus size={16} className="text-[#d4af37]" /> نشر خبر أو مقال جديد</button>
       </div>
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {filtered.map((art) => <ArticleAdminCard key={art.id} article={art} onEdit={(a) => setModalItem(a)} onDelete={handleDelete} onTogglePublish={handleToggle} />)}
-      </div>
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">{filtered.map((art) => <ArticleAdminCard key={art.id} article={art} onEdit={(a) => setModalItem(a)} onDelete={handleDelete} onTogglePublish={handleToggle} />)}</div>
       {modalItem !== undefined && <ArticleEditorModal article={modalItem} categories={categories} onClose={() => setModalItem(undefined)} onSave={handleSave} />}
     </div>
   );

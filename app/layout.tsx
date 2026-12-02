@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/lib/config/site";
 import { Header } from "@/components/layout/header/Header";
 import { Footer } from "@/components/layout/footer/Footer";
+import { LiveEditShell } from "@/components/live-edit/LiveEditShell";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -22,9 +23,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         suppressHydrationWarning
       >
         <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(16,185,129,0.06),transparent)] dark:bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(16,185,129,0.12),transparent)]" />
-        <Header />
-        <main className="relative z-10 flex-1">{children}</main>
-        <Footer />
+        <LiveEditShell>
+          <Header />
+          <main className="relative z-10 flex-1">{children}</main>
+          <Footer />
+        </LiveEditShell>
       </body>
     </html>
   );

@@ -25,7 +25,7 @@ export default async function ProfilePage() {
       </header>
       <ProfileDossier profile={profile} />
       <p className="mt-8 text-base leading-relaxed text-slate-700 dark:text-slate-300">{profile.bio}</p>
-      {cms && <DynamicSections sections={cms.sections} />}
+      {cms && <DynamicSections sections={cms.sections} pageSlug="profile" />}
     </div>
   );
 }

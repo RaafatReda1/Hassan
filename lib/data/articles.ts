@@ -9,7 +9,9 @@ export async function getPublishedArticles(): Promise<Article[]> {
       .select("*, category:Categories(*)")
       .eq("is_published", true)
       .order("created_at", { ascending: false });
-    if (!error && data && data.length > 0) return data as Article[];
+    if (!error && data && data.length > 0) {
+      return (data as Article[]).map((a) => ({ ...a, slug: a.slug || String(a.id) }));
+    }
   } catch {}
   return mockArticles.filter((art) => art.is_published && art.status === "published");
 }
@@ -20,15 +22,14 @@ export async function getFeaturedArticles(): Promise<Article[]> {
 }
 
 export async function getArticleBySlug(slug: string): Promise<Article | undefined> {
-  try {
-    const { data, error } = await supabase
-      .from("Articles")
-      .select("*, category:Categories(*)")
-      .eq("slug", decodeURIComponent(slug))
-      .maybeSingle();
-    if (!error && data) return data as Article;
-  } catch {}
-  return mockArticles.find((art) => art.slug === slug);
+  const numId = Number(slug);
+  if (!Number.isNaN(numId) && numId > 0) {
+    try {
+      const { data, error } = await supabase.from("Articles").select("*, category:Categories(*)").eq("id", numId).maybeSingle();
+      if (!error && data) return { ...(data as Article), slug: String(data.id) };
+    } catch {}
+  }
+  return mockArticles.find((art) => art.slug === slug || String(art.id) === slug);
 }
 
 export async function getRelatedArticles(catId: number, currentId: number): Promise<Article[]> {

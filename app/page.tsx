@@ -8,6 +8,7 @@ import { HomeHero } from "@/components/home/hero/HomeHero";
 import { HomePillars } from "@/components/home/pillars/HomePillars";
 import { LatestArticles } from "@/components/home/latest-articles/LatestArticles";
 import { DynamicSections } from "@/components/cms/DynamicSections";
+import { LiveEditableSection } from "@/components/live-edit/LiveEditableSection";
 
 export const instant = false;
 
@@ -25,11 +26,19 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={generatePersonSchema(profile)} />
-      <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-8">
-        <HomeHero profile={profile} heroConfig={heroConfig} />
-        <DynamicSections sections={dynamicSections} />
-        <HomePillars section={pillarsSection} />
-        <LatestArticles articles={articles} />
+      <div className={heroConfig.fullWidth ? "w-full" : "mx-auto max-w-6xl px-4 pt-8 sm:px-8"}>
+        <LiveEditableSection sectionType="hero" label="الواجهة الرئيسية (Hero)" pageSlug="home">
+          <HomeHero profile={profile} heroConfig={heroConfig} />
+        </LiveEditableSection>
+      </div>
+      <div className="relative mx-auto max-w-6xl px-4 pb-8 sm:px-8">
+        <DynamicSections sections={dynamicSections} pageSlug="home" />
+        <LiveEditableSection sectionType="pillars" label="المسؤوليات والقطاعات القيادية" pageSlug="home" section={pillarsSection}>
+          <HomePillars section={pillarsSection} />
+        </LiveEditableSection>
+        <LiveEditableSection sectionType="articles" label="الأخبار والمقالات (إضافة خبر)" pageSlug="home">
+          <LatestArticles articles={articles} />
+        </LiveEditableSection>
       </div>
     </>
   );

@@ -26,7 +26,7 @@ export default async function ClanPage() {
         <p className="mt-2 text-base font-bold text-emerald-800 dark:text-emerald-400">الأمين العام: حسن الفرحات الجنيدي البغدادية</p>
       </header>
       {cms && cms.sections.length > 0 ? (
-        <DynamicSections sections={cms.sections} />
+        <DynamicSections sections={cms.sections} pageSlug="clan" />
       ) : (
         <div className="space-y-6 text-base leading-relaxed text-slate-700 dark:text-slate-300">
           <p className="text-lg font-medium leading-loose text-slate-900 dark:text-slate-100">تُعد رئاسة الإمارة الجنيدية صرحاً اجتماعياً وعشائرياً عريقاً في العراق، تحرص على رعاية شؤون العشيرة، تعزيز التآخي والسلم الأهلي، وإحياء التراث والقيم العربية الأصيلة.</p>

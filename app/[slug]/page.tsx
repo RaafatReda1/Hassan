@@ -32,7 +32,7 @@ export default async function DynamicCmsPage({ params }: Props) {
         <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-800 dark:text-emerald-400">الموقع الرسمي</span>
         <h1 className="mt-2 text-3xl font-black text-slate-950 sm:text-5xl dark:text-white">{data.page.title}</h1>
       </header>
-      <DynamicSections sections={data.sections} />
+      <DynamicSections sections={data.sections} pageSlug={data.page.slug} />
     </div>
   );
 }

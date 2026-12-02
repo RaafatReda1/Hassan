@@ -1,4 +1,4 @@
-import { CrestIcon } from "@/components/ui/icons/CrestIcon";
+import { renderPillarIcon } from "./pillar-icons";
 import type { PillarItem } from "./types";
 
 export interface PillarData {
@@ -8,6 +8,7 @@ export interface PillarData {
   description: string;
   href: string;
   badge: string;
+  iconKey?: string;
 }
 
 export const DEFAULT_PILLARS_DATA: PillarData[] = [
@@ -18,6 +19,7 @@ export const DEFAULT_PILLARS_DATA: PillarData[] = [
     description: "قيادة شؤون العشيرة، تعزيز التآخي والسلم المجتمعي، والتنسيق لأبناء الإمارة في عموم العراق.",
     href: "/clan",
     badge: "المقام العشائري",
+    iconKey: "crest",
   },
   {
     number: "02",
@@ -26,10 +28,11 @@ export const DEFAULT_PILLARS_DATA: PillarData[] = [
     description: "استقبال الوفود، متابعة المبادرات الاجتماعية، وبناء جسور التعاون بين أطياف المجتمع العراقي.",
     href: "/profile",
     badge: "الشؤون المجتمعية",
+    iconKey: "landmark",
   },
 ];
 
 export const homePillars: PillarItem[] = DEFAULT_PILLARS_DATA.map((p) => ({
   ...p,
-  icon: <CrestIcon className="h-6 w-6" />,
+  icon: renderPillarIcon(p.iconKey, "h-6 w-6"),
 }));
