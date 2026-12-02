@@ -28,7 +28,7 @@ export function PagesManager({ initialPages, initialSections, heroConfig }: Prop
         <div className="space-y-2">
           <p className="text-[11px] font-bold text-slate-500">اضغط على أي قسم لمعاينته وتعديله (واسحب للترتيب):</p>
           {st.list.map((s, idx) => (
-            <SectionListItem key={s.id} section={s} selected={st.selected?.id === s.id} onSelect={() => st.setSelectedId(s.id)} onToggleVisible={() => st.handleToggle(s)} onDragStart={() => setDragIdx(idx)} onDrop={() => { if (dragIdx !== null) { st.handleDrop(dragIdx, idx); setDragIdx(null); } }} />
+            <SectionListItem key={`${s.section_type}-${s.id}`} section={s} selected={st.selected?.id === s.id} onSelect={() => st.setSelectedId(s.id)} onToggleVisible={() => st.handleToggle(s)} onDragStart={() => setDragIdx(idx)} onDrop={() => { if (dragIdx !== null) { st.handleDrop(dragIdx, idx); setDragIdx(null); } }} />
           ))}
           <AddSectionBar adding={st.adding} onAdd={st.handleAddSection} />
         </div>

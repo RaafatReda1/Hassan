@@ -21,7 +21,7 @@ export async function saveSection(section: CMSSection, pageSlug = "home"): Promi
     const ensured = await ensurePageInDb(pageSlug);
     if (!ensured.id) return { ok: false, error: `خطأ بجدول الصفحات: ${ensured.error || "تحقق من صلاحية RLS"}` };
     const payload = { page_id: ensured.id, section_type: section.section_type, title: section.title, content: section.content || {}, styles: section.styles || {}, sort_order: section.sort_order ?? 1, is_visible: section.is_visible ?? true, updated_at: new Date().toISOString() };
-    const { data: byId } = await supabase.from("page_sections").select("id").eq("id", section.id).eq("page_id", ensured.id).maybeSingle();
+    const { data: byId } = section.id > 0 ? await supabase.from("page_sections").select("id").eq("id", section.id).eq("page_id", ensured.id).maybeSingle() : { data: null };
     const { data: byType } = byId ? { data: byId } : await supabase.from("page_sections").select("id").eq("page_id", ensured.id).eq("section_type", section.section_type).limit(1).maybeSingle();
     const res = byType?.id
       ? await supabase.from("page_sections").update(payload).eq("id", byType.id).select("*").single()
