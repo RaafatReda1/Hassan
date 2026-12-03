@@ -26,7 +26,7 @@ export function generateArticleSchema(article: Article) {
       "@type": "Organization",
       "@id": `${siteConfig.url}/#organization`,
       name: siteConfig.clanName,
-      logo: { "@type": "ImageObject", url: toAbsoluteUrl(siteConfig.defaultOgImage) },
+      logo: { "@type": "ImageObject", url: toAbsoluteUrl(siteConfig.squareIcon), width: 512, height: 512 },
     },
   };
 }

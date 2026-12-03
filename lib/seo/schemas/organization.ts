@@ -10,7 +10,7 @@ export function generateOrganizationSchema(socialLinks?: Record<string, string>)
     name: siteConfig.clanName,
     alternateName: ["ديوان رئاسة الإمارة الجنيدية", "الأمانة العامة للإمارة الجنيدية", "Al-Junaidiyya Clan Presidency Iraq"],
     url: `${siteConfig.url}/clan`,
-    logo: { "@type": "ImageObject", url: toAbsoluteUrl(siteConfig.defaultOgImage) },
+    logo: { "@type": "ImageObject", url: toAbsoluteUrl(siteConfig.squareIcon), width: 512, height: 512 },
     description: "ديوان رئاسة الإمارة الجنيدية في العراق، هيئة اجتماعية وعشائرية عريقة تعنى برعاية شؤون العشيرة وتعزيز السلم الأهلي والتآخي المجتمعي.",
     address: { "@type": "PostalAddress", addressLocality: "البغدادية", addressRegion: "الأنبار", addressCountry: "IQ" },
     member: { "@id": `${siteConfig.url}/#person` },

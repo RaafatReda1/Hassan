@@ -9,6 +9,9 @@ import "./globals.css";
 
 export const viewport: Viewport = { themeColor: "#03231c", width: "device-width", initialScale: 1 };
 
+const ogUrl = toAbsoluteUrl(siteConfig.defaultOgImage);
+const sqUrl = toAbsoluteUrl(siteConfig.squareIcon);
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: { default: siteConfig.defaultTitle, template: siteConfig.titleTemplate },
@@ -18,16 +21,16 @@ export const metadata: Metadata = {
   creator: siteConfig.name,
   publisher: siteConfig.clanName,
   manifest: "/manifest.webmanifest",
-  icons: { icon: "/NewHero.png", shortcut: "/NewHero.png", apple: "/NewHero.png" },
+  icons: { icon: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }, { url: "/icon-512.png", sizes: "512x512", type: "image/png" }], shortcut: "/icon-192.png", apple: "/icon-512.png" },
   verification: { google: siteConfig.verification.google },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: {
     type: "website", locale: siteConfig.locale, url: siteConfig.url,
     siteName: `${siteConfig.name} — ${siteConfig.clanName}`,
     title: siteConfig.defaultTitle, description: siteConfig.description,
-    images: [{ url: toAbsoluteUrl(siteConfig.defaultOgImage), width: 1200, height: 630, alt: siteConfig.defaultTitle }],
+    images: [{ url: ogUrl, secureUrl: ogUrl, width: 1200, height: 630, type: "image/jpeg", alt: siteConfig.defaultTitle }, { url: sqUrl, width: 512, height: 512, type: "image/png", alt: siteConfig.name }],
   },
-  twitter: { card: "summary_large_image", title: siteConfig.defaultTitle, description: siteConfig.description, images: [toAbsoluteUrl(siteConfig.defaultOgImage)] },
+  twitter: { card: "summary_large_image", title: siteConfig.defaultTitle, description: siteConfig.description, images: [{ url: ogUrl, alt: siteConfig.defaultTitle }] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

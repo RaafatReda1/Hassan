@@ -5,6 +5,8 @@ import type { SeoMetaOptions } from "@/types/seo";
 export function buildMetadata(opts: SeoMetaOptions): Metadata {
   const url = opts.slug ? `${siteConfig.url}/${opts.slug.replace(/^\//, "")}` : siteConfig.url;
   const image = toAbsoluteUrl(opts.image || siteConfig.defaultOgImage);
+  const imgType = image.endsWith(".png") ? "image/png" : image.endsWith(".webp") ? "image/webp" : "image/jpeg";
+  const squareImg = toAbsoluteUrl(siteConfig.squareIcon);
   const keywords = opts.keywords ? [...opts.keywords, ...siteConfig.keywords] : siteConfig.keywords;
 
   return {
@@ -17,17 +19,16 @@ export function buildMetadata(opts: SeoMetaOptions): Metadata {
     alternates: { canonical: url, languages: { "ar-IQ": url, ar: url } },
     robots: opts.noIndex
       ? { index: false, follow: false }
-      : {
-          index: true,
-          follow: true,
-          googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 },
-        },
+      : { index: true, follow: true, googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 } },
     openGraph: {
       title: opts.title,
       description: opts.description,
       url,
       siteName: `${siteConfig.name} — ${siteConfig.clanName}`,
-      images: [{ url: image, width: 1200, height: 630, alt: opts.title }],
+      images: [
+        { url: image, secureUrl: image, width: 1200, height: 630, type: imgType, alt: opts.title },
+        { url: squareImg, secureUrl: squareImg, width: 512, height: 512, type: "image/png", alt: siteConfig.name },
+      ],
       locale: siteConfig.locale,
       type: opts.type || "website",
       ...(opts.publishedTime && { publishedTime: opts.publishedTime }),
@@ -37,7 +38,7 @@ export function buildMetadata(opts: SeoMetaOptions): Metadata {
       card: "summary_large_image",
       title: opts.title,
       description: opts.description,
-      images: [image],
+      images: [{ url: image, alt: opts.title }],
     },
   };
 }
