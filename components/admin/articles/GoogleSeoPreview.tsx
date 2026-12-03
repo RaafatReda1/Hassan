@@ -27,7 +27,7 @@ export function GoogleSeoPreview({ title, description, slug }: Props) {
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#03231c] text-[11px] font-black text-[#d4af37]">ح</span>
           <div className="min-w-0 leading-tight">
             <p className="text-[11px] font-bold text-slate-900 dark:text-slate-100">حسن الفرحات الجنيدي — الموقع الرسمي</p>
-            <p dir="ltr" className="truncate text-[10px] text-slate-400">hassan-elgnedy.com › articles › {slug || "news"}</p>
+            <p dir="ltr" className="truncate text-[10px] text-slate-400">hassan-aljunaidy.vercel.app › articles › {slug || "news"}</p>
           </div>
         </div>
         <h4 className="line-clamp-1 pt-0.5 text-[15px] font-bold text-[#1a0dab] dark:text-blue-400">{displayTitle}</h4>

@@ -1,8 +1,12 @@
+import type { Metadata } from "next";
 import { getProfile } from "@/lib/data/profile";
 import { getHeroConfig } from "@/lib/data/hero-config";
 import { getFeaturedArticles } from "@/lib/data/articles";
+import { fetchSiteSettings } from "@/lib/data/settings";
 import { fetchPublicPageBySlug, mergeWithDefaults } from "@/lib/data/cms-pages";
-import { generatePersonSchema } from "@/lib/seo/schemas/person";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { generateSiteGraphSchema } from "@/lib/seo/schemas/organization";
+import { siteConfig } from "@/lib/config/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HomeHero } from "@/components/home/hero/HomeHero";
 import { HomePillars } from "@/components/home/pillars/HomePillars";
@@ -11,12 +15,11 @@ import { DynamicSections } from "@/components/cms/DynamicSections";
 import { LiveEditableSection } from "@/components/live-edit/LiveEditableSection";
 
 export const instant = false;
+export const metadata: Metadata = buildMetadata({ title: siteConfig.defaultTitle, description: siteConfig.description });
 
 export default async function HomePage() {
-  const [profile, articles, homeCms] = await Promise.all([
-    getProfile(),
-    getFeaturedArticles(),
-    fetchPublicPageBySlug("home"),
+  const [profile, articles, homeCms, settings] = await Promise.all([
+    getProfile(), getFeaturedArticles(), fetchPublicPageBySlug("home"), fetchSiteSettings(),
   ]);
   const heroConfig = await getHeroConfig(profile);
   const allHome = mergeWithDefaults(homeCms?.sections || [], "home");
@@ -25,7 +28,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <JsonLd data={generatePersonSchema(profile)} />
+      <JsonLd data={generateSiteGraphSchema(profile, settings.social_links)} />
       <div className={heroConfig.fullWidth ? "w-full" : "mx-auto max-w-6xl px-4 pt-8 sm:px-8"}>
         <LiveEditableSection sectionType="hero" label="الواجهة الرئيسية (Hero)" pageSlug="home">
           <HomeHero profile={profile} heroConfig={heroConfig} />

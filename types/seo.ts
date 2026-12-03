@@ -8,6 +8,7 @@ export interface SeoMetaOptions {
   description: string;
   slug?: string;
   image?: string;
+  keywords?: string[];
   type?: "website" | "article" | "profile";
   publishedTime?: string;
   modifiedTime?: string;

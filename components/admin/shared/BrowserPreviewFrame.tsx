@@ -23,7 +23,7 @@ export function BrowserPreviewFrame({ urlPath = "", actions, children }: Props) 
           </div>
           <div dir="ltr" className="hidden items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1 text-[11px] font-medium text-slate-500 sm:flex dark:bg-slate-800 dark:text-slate-400">
             <Globe size={12} className="text-emerald-600" />
-            <span>hassan-elgnedy.com{urlPath}</span>
+            <span>hassan-aljunaidy.vercel.app{urlPath}</span>
           </div>
         </div>
         <div className="flex items-center gap-2">
