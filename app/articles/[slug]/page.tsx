@@ -1,18 +1,15 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getArticleBySlug, getRelatedArticles, getPublishedArticles } from "@/lib/data/articles";
+import { getArticleBySlug, getRelatedArticles } from "@/lib/data/articles";
 import { generateArticleSchema } from "@/lib/seo/schemas/article";
 import { getArticleMetadata } from "@/lib/seo/article-metadata";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ArticleView } from "@/components/article/article-view/ArticleView";
 
+export const instant = false;
+
 interface PageProps {
   params: Promise<{ slug: string }>;
-}
-
-export async function generateStaticParams() {
-  const articles = await getPublishedArticles();
-  return articles.map((article) => ({ slug: article.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

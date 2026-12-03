@@ -42,10 +42,7 @@ export function LiveQuickModals() {
     <div onClick={() => ctx.setQuickModal(null)} className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
       <div onClick={(e) => e.stopPropagation()} className="w-full max-w-sm overflow-hidden rounded-3xl bg-white shadow-2xl dark:bg-slate-900">
         <div className="flex items-center justify-between bg-[#03231c] px-5 py-3.5 text-white"><span className="text-sm font-black">إضافة قسم جديد لهذه الصفحة</span><button type="button" onClick={() => ctx.setQuickModal(null)} className="rounded-lg bg-white/10 p-1 cursor-pointer"><X size={16} /></button></div>
-        <div className="grid grid-cols-2 gap-3 p-5">
-          <button disabled={busy} type="button" onClick={() => addSec("about", "قسم نص وصورة")} className="flex flex-col items-center gap-2 rounded-2xl border-2 border-slate-200 p-4 text-xs font-black hover:border-emerald-600 hover:bg-emerald-50 cursor-pointer"><FileText size={24} className="text-emerald-700" /> نص وصورة</button>
-          <button disabled={busy} type="button" onClick={() => addSec("statistics", "بطاقات أرقام")} className="flex flex-col items-center gap-2 rounded-2xl border-2 border-slate-200 p-4 text-xs font-black hover:border-emerald-600 hover:bg-emerald-50 cursor-pointer"><BarChart3 size={24} className="text-emerald-700" /> بطاقات أرقام</button>
-        </div>
+        <div className="grid grid-cols-2 gap-3 p-5"><button disabled={busy} type="button" onClick={() => addSec("about", "قسم نص وصورة")} className="flex flex-col items-center gap-2 rounded-2xl border-2 border-slate-200 p-4 text-xs font-black hover:border-emerald-600 hover:bg-emerald-50 cursor-pointer"><FileText size={24} className="text-emerald-700" /> نص وصورة</button><button disabled={busy} type="button" onClick={() => addSec("statistics", "بطاقات أرقام")} className="flex flex-col items-center gap-2 rounded-2xl border-2 border-slate-200 p-4 text-xs font-black hover:border-emerald-600 hover:bg-emerald-50 cursor-pointer"><BarChart3 size={24} className="text-emerald-700" /> بطاقات أرقام</button></div>
       </div>
     </div>
   );

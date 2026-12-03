@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { AdminSidebar } from "./sidebar/AdminSidebar";
 import styles from "./admin-layout.module.css";
 
@@ -9,10 +9,12 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className={styles.adminWrapper}>
-      <AdminSidebar
-        collapsed={collapsed}
-        onToggle={() => setCollapsed(!collapsed)}
-      />
+      <Suspense fallback={null}>
+        <AdminSidebar
+          collapsed={collapsed}
+          onToggle={() => setCollapsed(!collapsed)}
+        />
+      </Suspense>
       <div className={styles.mainContainer}>
         <main className={styles.contentArea}>
           {children}

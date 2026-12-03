@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/config/site";
 import { Header } from "@/components/layout/header/Header";
@@ -25,9 +26,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       >
         <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(16,185,129,0.06),transparent)] dark:bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(16,185,129,0.12),transparent)]" />
         <LiveEditShell>
-          <Header />
+          <Suspense fallback={<div className="h-[72px]" />}><Header /></Suspense>
           <main className="relative z-10 flex-1">{children}</main>
-          <Footer />
+          <Suspense fallback={null}><Footer /></Suspense>
         </LiveEditShell>
       </body>
     </html>
