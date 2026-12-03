@@ -3,7 +3,8 @@ import { siteConfig } from "@/lib/config/site";
 import type { ArticleHeaderProps } from "./types";
 
 export function ArticleHeader({ article }: ArticleHeaderProps) {
-  const publishedDate = new Date(article.created_at).toLocaleDateString(
+  const pubIso = article.previewed_publish_date || article.created_at;
+  const publishedDate = new Date(pubIso).toLocaleDateString(
     "ar-IQ",
     {
       month: "long",
@@ -30,8 +31,8 @@ export function ArticleHeader({ article }: ArticleHeaderProps) {
         >
           {siteConfig.author.name}
         </Link>
-        <span>&bull;</span>
-        <time dateTime={article.created_at}>{publishedDate}</time>
+        <span>•</span>
+        <time dateTime={pubIso}>{publishedDate}</time>
       </div>
     </header>
   );

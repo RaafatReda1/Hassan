@@ -11,6 +11,20 @@ export interface ArticleImages {
   gallery?: string[];
 }
 
+export interface ArticleEditEntry {
+  edited_at: string;
+  edited_by?: string;
+  changed_fields: string[];
+}
+
+export interface ArticleEditMetadata {
+  edit_count: number;
+  last_edited_at: string;
+  last_edited_by?: string;
+  changed_fields: string[];
+  history?: ArticleEditEntry[];
+}
+
 export interface Article {
   id: number;
   created_at: string;
@@ -24,5 +38,7 @@ export interface Article {
   is_edited?: { updated_at: string } | null;
   seo_title?: string | null;
   seo_description?: string | null;
+  edit_metadata?: ArticleEditMetadata | null;
+  previewed_publish_date?: string | null;
   category?: Category;
 }

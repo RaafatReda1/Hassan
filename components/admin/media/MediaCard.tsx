@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Copy, Check, Trash2, Image as ImageIcon } from "lucide-react";
 import type { MediaAsset } from "@/types/cms";
 import { getMediaUrl } from "@/lib/data/media-actions";
+import { SmartImage } from "@/components/ui/SmartImage";
 
 interface Props {
   asset: MediaAsset;
@@ -24,7 +25,7 @@ export function MediaCard({ asset, onDelete }: Props) {
     <div className="group relative rounded-2xl border border-slate-200/80 bg-white p-3 shadow-xs dark:border-slate-800 dark:bg-slate-900/60 overflow-hidden flex flex-col justify-between">
       <div className="relative aspect-video w-full rounded-xl bg-slate-100 dark:bg-slate-800 overflow-hidden flex items-center justify-center">
         {asset.file_type === "image" ? (
-          <img src={url} alt={asset.alt_text || asset.file_name} className="h-full w-full object-cover group-hover:scale-105 transition duration-300" />
+          <SmartImage src={url} alt={asset.alt_text || asset.file_name} className="h-full w-full" imgClassName="group-hover:scale-105 transition duration-300" />
         ) : (
           <ImageIcon className="text-slate-400" size={32} />
         )}

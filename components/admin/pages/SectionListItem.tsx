@@ -7,6 +7,7 @@ const LABELS: Record<string, string> = {
   hero: "الواجهة الرئيسية",
   about: "نبذة تعريفية",
   statistics: "المقام والرتب",
+  pillars: "الركائز والقطاعات",
   articles: "الأخبار والمقالات",
   biography: "السيرة الذاتية",
   clan_intro: "ديوان الإمارة",

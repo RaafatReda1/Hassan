@@ -16,7 +16,7 @@ export function ArticleCard({ article, headingLevel = "h2" }: ArticleCardProps) 
       <div className="flex flex-col gap-2.5">
         <ArticleCardMeta
           categoryName={article.category?.name}
-          createdAt={article.created_at}
+          createdAt={article.previewed_publish_date || article.created_at}
         />
         <HeadingTag className="text-xl font-bold leading-snug text-slate-950 transition group-hover:text-emerald-800 dark:text-white dark:group-hover:text-emerald-400">
           <Link href={`/articles/${article.slug}`}>{article.title}</Link>

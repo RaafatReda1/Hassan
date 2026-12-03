@@ -5,6 +5,7 @@ import { Image as ImageIcon } from "lucide-react";
 import type { CMSSection } from "@/types/cms";
 import { InlineEditableText } from "@/components/admin/shared/InlineEditableText";
 import { ImageDropzone } from "@/components/admin/shared/ImageDropzone";
+import { SmartImage } from "@/components/ui/SmartImage";
 import { SectionStyleBar } from "./SectionStyleBar";
 
 interface Props {
@@ -34,8 +35,8 @@ export function SectionEditorialPreview({ section, onChange }: Props) {
             <div className="rounded-2xl bg-white p-3 text-slate-900 shadow-lg"><ImageDropzone label="صورة القسم (اختياري)" value={c.image || ""} onChange={(url) => { patch("image", url); setEditImg(false); }} /></div>
           ) : c.image ? (
             <div onClick={() => setEditImg(true)} className="group relative cursor-pointer overflow-hidden rounded-2xl border-2 border-transparent hover:border-dashed hover:border-emerald-500">
-              <img src={c.image} alt={c.title || "صورة القسم"} className="max-h-64 w-full object-cover" />
-              <span className="absolute bottom-3 end-3 rounded-xl bg-slate-950/80 px-3 py-1 text-xs font-bold text-white">اضغط لتغيير الصورة</span>
+              <SmartImage src={c.image} alt={c.title || "صورة القسم"} className="h-64 w-full" />
+              <span className="absolute bottom-3 end-3 z-20 rounded-xl bg-slate-950/80 px-3 py-1 text-xs font-bold text-white">اضغط لتغيير الصورة</span>
             </div>
           ) : (
             <button type="button" onClick={() => setEditImg(true)} className="mx-auto flex items-center gap-2 rounded-xl border border-dashed border-emerald-500/60 px-4 py-2 text-xs font-bold text-emerald-700 hover:bg-emerald-500/10 cursor-pointer"><ImageIcon size={15} /> إضافة صورة لهذا القسم (اختياري)</button>

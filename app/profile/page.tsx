@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { getProfile } from "@/lib/data/profile";
+import { fetchPublicPageBySlug } from "@/lib/data/cms-pages";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { ProfileDossier } from "@/components/profile/ProfileDossier";
+import { DynamicSections } from "@/components/cms/DynamicSections";
 
 export const instant = false;
 
@@ -12,7 +14,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function ProfilePage() {
-  const profile = await getProfile();
+  const [profile, cms] = await Promise.all([getProfile(), fetchPublicPageBySlug("profile")]);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
@@ -23,6 +25,7 @@ export default async function ProfilePage() {
       </header>
       <ProfileDossier profile={profile} />
       <p className="mt-8 text-base leading-relaxed text-slate-700 dark:text-slate-300">{profile.bio}</p>
+      {cms && <DynamicSections sections={cms.sections} pageSlug="profile" />}
     </div>
   );
 }

@@ -15,7 +15,7 @@ export default async function AdminPagesPage() {
   const [pages, profile] = await Promise.all([fetchPages(), getProfile()]);
   const [heroConfig, sectionsEntries] = await Promise.all([
     getHeroConfig(profile),
-    Promise.all(pages.map(async (p) => [p.id, await fetchSections(p.id)] as const)),
+    Promise.all(pages.map(async (p) => [p.id, await fetchSections(p.id, p.slug)] as const)),
   ]);
   const initialSections: Record<number, CMSSection[]> = Object.fromEntries(sectionsEntries);
 
@@ -23,7 +23,7 @@ export default async function AdminPagesPage() {
     <div className="space-y-5">
       <div>
         <h2 className="text-xl font-black text-slate-900 dark:text-white">محرر الصفحات والأقسام المرئي</h2>
-        <p className="text-xs text-slate-500">اختر أي قسم من القائمة لفتحه أمامك، ثم اضغط مباشرة على أي نص أو صورة أو لون لتعديله.</p>
+        <p className="text-xs text-slate-500">أنشئ صفحات جديدة أو عدّل أي قسم مباشرة، ثم افتحها في الموقع فوراً لمشاهدتها.</p>
       </div>
       <PagesManager initialPages={pages} initialSections={initialSections} heroConfig={heroConfig} />
     </div>

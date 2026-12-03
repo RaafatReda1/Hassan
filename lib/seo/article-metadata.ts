@@ -15,8 +15,8 @@ export async function getArticleMetadata(slug: string): Promise<Metadata> {
     slug: `articles/${slug}`,
     image: article.imgs_url.cover,
     type: "article",
-    publishedTime: article.created_at,
-    modifiedTime: article.is_edited?.updated_at,
+    publishedTime: article.previewed_publish_date || article.created_at,
+    modifiedTime: article.edit_metadata?.last_edited_at || article.is_edited?.updated_at,
     noIndex: !article.is_published,
   });
 }

@@ -13,26 +13,14 @@ export function OptimizedImage({
 }: OptimizedImageProps) {
   if (fill) {
     return (
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        priority={priority}
-        sizes={sizes}
-        className={`object-cover ${className}`}
-      />
+      <>
+        <Image src={src} alt="" fill aria-hidden="true" sizes={sizes} className="pointer-events-none scale-110 object-cover opacity-30 blur-xl" />
+        <Image src={src} alt={alt} fill priority={priority} sizes={sizes} className={`relative z-10 object-contain ${className}`} />
+      </>
     );
   }
 
   return (
-    <Image
-      src={src}
-      alt={alt}
-      width={width || 600}
-      height={height || 400}
-      priority={priority}
-      sizes={sizes}
-      className={className}
-    />
+    <Image src={src} alt={alt} width={width || 600} height={height || 400} priority={priority} sizes={sizes} className={`object-contain ${className}`} />
   );
 }
