@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   creator: siteConfig.name,
   publisher: siteConfig.clanName,
   manifest: "/manifest.webmanifest",
-  icons: { icon: "/HeroImg.png", apple: "/HeroImg.png" },
+  icons: { icon: "/NewHero.png", shortcut: "/NewHero.png", apple: "/NewHero.png" },
   verification: { google: siteConfig.verification.google },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: {

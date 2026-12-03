@@ -13,8 +13,8 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "ar",
     dir: "rtl",
     icons: [
-      { src: "/HeroImg.png", sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: "/HeroImg.png", sizes: "192x192", type: "image/png", purpose: "maskable" },
+      { src: "/NewHero.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/NewHero.png", sizes: "192x192", type: "image/png", purpose: "maskable" },
     ],
   };
 }

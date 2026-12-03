@@ -8,7 +8,7 @@ export function ProfileDossier({ profile }: { profile: Profile }) {
     <div className="space-y-6">
       <div className="flex flex-col items-center gap-6 rounded-3xl border border-emerald-200/70 bg-gradient-to-br from-[#03231c] to-[#063b2f] p-7 text-white shadow-lg sm:flex-row sm:p-8">
         <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full border-2 border-[#d4af37] bg-white/10 shadow-xl">
-          <Image src={profile.img_url || "/HeroImg.png"} alt={`${profile.name} — ${profile.profession}`} fill className="object-cover" />
+          <Image src={profile.img_url || "/NewHero.png"} alt={`${profile.name} — ${profile.profession}`} fill className="object-cover" />
         </div>
         <div className="space-y-2 text-center sm:text-start">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d4af37]/40 bg-white/10 px-3 py-1 text-[11px] font-black text-[#d4af37]">

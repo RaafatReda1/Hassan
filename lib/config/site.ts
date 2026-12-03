@@ -21,7 +21,7 @@ export const siteConfig = {
     "البغدادية الأنبار", "ديوان الإمارة الجنيدية", "Hassan Farahat Eljunaidy", "Hassan Al-Junaidi Iraq",
   ],
   url: baseUrl,
-  defaultOgImage: "/HeroImg.png",
+  defaultOgImage: "/NewHero.png",
   locale: "ar_IQ",
   author: {
     name: "حسن الفرحات الجنيدي",
