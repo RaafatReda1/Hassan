@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Pencil, Check, Plus, FilePlus2, Newspaper, LayoutDashboard, Image as ImageIcon } from "lucide-react";
+import { Pencil, Check, Plus, FilePlus2, Newspaper, LayoutDashboard, Image as ImageIcon, LayoutTemplate } from "lucide-react";
 import { useLiveEdit } from "./LiveEditContext";
 
 export function LiveEditToolbar() {
@@ -19,6 +19,7 @@ export function LiveEditToolbar() {
           {ctx.editMode ? <Check size={14} /> : <Pencil size={14} />}
           <span>{ctx.editMode ? "إنهاء التعديل المباشر" : "تعديل الصفحة مباشرة"}</span>
         </button>
+        <button type="button" onClick={() => ctx.setQuickModal(ctx.quickModal === "templates" ? null : "templates")} className={`inline-flex items-center gap-1 rounded-full px-3 py-2 text-[11px] font-bold cursor-pointer ${ctx.quickModal === "templates" ? "bg-[#d4af37] text-[#03231c]" : "bg-white/10 hover:bg-white/20"}`}><LayoutTemplate size={13} className={ctx.quickModal === "templates" ? "text-[#03231c]" : "text-[#d4af37]"} /> القوالب</button>
         <button type="button" onClick={() => ctx.setQuickModal("logo")} className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-2 text-[11px] font-bold hover:bg-white/20 cursor-pointer"><ImageIcon size={13} className="text-[#d4af37]" /> الشعار</button>
         <button type="button" onClick={() => ctx.setQuickModal("section")} className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-2 text-[11px] font-bold hover:bg-white/20 cursor-pointer"><Plus size={13} className="text-[#d4af37]" /> قسم</button>
         <button type="button" onClick={() => ctx.setQuickModal("page")} className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-2 text-[11px] font-bold hover:bg-white/20 cursor-pointer"><FilePlus2 size={13} className="text-[#d4af37]" /> صفحة</button>

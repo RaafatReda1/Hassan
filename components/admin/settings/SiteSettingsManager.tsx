@@ -4,10 +4,10 @@ import { useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 import type { SiteSettings } from "@/types/cms";
 import { updateSiteSettings } from "@/lib/data/settings";
+import { SiteTemplateGallery } from "@/components/templates/SiteTemplateGallery";
 import { SettingsSectionGeneral } from "./SettingsSectionGeneral";
 import { SettingsSectionSocial } from "./SettingsSectionSocial";
 import { ThemeLivePreview } from "./ThemeLivePreview";
-import { ThemePresetPicker } from "./ThemePresetPicker";
 import { LogoSettingsCard } from "./LogoSettingsCard";
 
 export function SiteSettingsManager({ initialSettings }: { initialSettings: SiteSettings }) {
@@ -27,16 +27,15 @@ export function SiteSettingsManager({ initialSettings }: { initialSettings: Site
     await updateSiteSettings({ site_name: siteName, primary_color: primaryColor, secondary_color: secondaryColor, social_links: { ...initialSettings.social_links, facebook, telegram }, contact_info: { ...initialSettings.contact_info, phone, address } });
     document.documentElement.style.setProperty("--site-primary", primaryColor);
     document.documentElement.style.setProperty("--site-secondary", secondaryColor);
-    setSaving(false);
-    setSavedSuccess(true);
+    setSaving(false); setSavedSuccess(true);
     setTimeout(() => setSavedSuccess(false), 3000);
   };
 
   return (
     <form onSubmit={handleSave} className="space-y-5">
+      <SiteTemplateGallery onApplied={(tpl) => { setPrimaryColor(tpl.primary); setSecondaryColor(tpl.secondary); }} />
       <LogoSettingsCard />
       <ThemeLivePreview siteName={siteName} primaryColor={primaryColor} secondaryColor={secondaryColor} phone={phone} address={address} />
-      <ThemePresetPicker primaryColor={primaryColor} onSelect={(p, s) => { setPrimaryColor(p); setSecondaryColor(s); }} />
       <SettingsSectionGeneral siteName={siteName} setSiteName={setSiteName} primaryColor={primaryColor} setPrimaryColor={setPrimaryColor} secondaryColor={secondaryColor} setSecondaryColor={setSecondaryColor} />
       <SettingsSectionSocial facebook={facebook} setFacebook={setFacebook} telegram={telegram} setTelegram={setTelegram} phone={phone} setPhone={setPhone} address={address} setAddress={setAddress} />
       <div className="flex items-center justify-end gap-3 pt-1">

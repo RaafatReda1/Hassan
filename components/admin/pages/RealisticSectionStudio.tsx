@@ -35,7 +35,7 @@ export function RealisticSectionStudio({ section, pageSlug, heroConfig, onChange
 
   const actions = (
     <div className="flex items-center gap-1.5">
-      <a href={liveHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-bold text-slate-700 hover:border-emerald-500 hover:text-emerald-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"><ExternalLink size={12} /> عرض هذا القسم بالموقع</a>
+      <a href={liveHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-bold text-slate-700 hover:border-emerald-500 hover:text-emerald-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"><ExternalLink size={12} /> عرض بالموقع</a>
       <button type="button" onClick={() => onDelete(section.id)} title="حذف القسم" className="rounded-xl border border-rose-200 bg-rose-50 p-1.5 text-rose-600 hover:bg-rose-100 cursor-pointer"><Trash2 size={14} /></button>
       <button disabled={saving} type="button" onClick={handleSave} className="inline-flex items-center gap-1.5 rounded-xl bg-[#03231c] px-4 py-1.5 text-xs font-black text-white shadow-xs hover:bg-emerald-900 disabled:opacity-50 cursor-pointer">{saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} className="text-[#d4af37]" />} {saving ? "جاري الحفظ..." : "حفظ ونشر"}</button>
     </div>

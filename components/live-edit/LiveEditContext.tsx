@@ -6,7 +6,7 @@ import { supabase } from "@/lib/supabase/client";
 import type { CMSSection } from "@/types/cms";
 
 export interface EditTarget { sectionType: string; label: string; pageSlug: string; section?: CMSSection; }
-export type QuickModal = "page" | "section" | "article" | "logo" | null;
+export type QuickModal = "page" | "section" | "article" | "logo" | "templates" | null;
 
 interface Ctx {
   isAdmin: boolean; editMode: boolean; setEditMode: (v: boolean) => void;

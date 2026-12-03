@@ -19,6 +19,8 @@
   --admin-surface: #f8fafc;
   --site-primary: #03231c;
   --site-secondary: #d4af37;
+  --site-surface: #fafbfc;
+  --site-radius: 24px;
 }
 .dark {
   --background: #050811;
@@ -29,6 +31,7 @@
   --accent-soft: rgba(16, 185, 129, 0.12);
   --accent-text: #34d399;
   --admin-surface: #081219;
+  --site-surface: #050811;
 }
 
 body {

@@ -5,6 +5,7 @@ import { Check, Loader2, ExternalLink } from "lucide-react";
 import type { HeroConfig } from "@/types/hero-config";
 import { getHeroConfig, saveHeroConfig } from "@/lib/data/hero-config";
 import { BrowserPreviewFrame } from "@/components/admin/shared/BrowserPreviewFrame";
+import { HeroTemplateStrip } from "@/components/templates/HeroTemplateStrip";
 import { HeroInteractiveCanvas } from "./HeroInteractiveCanvas";
 import { HeroInspectorDrawer } from "./HeroInspectorDrawer";
 import type { HeroPanel } from "./HeroCanvasParts";
@@ -34,6 +35,7 @@ export function HeroEditor({ initialConfig }: { initialConfig: HeroConfig }) {
   return (
     <div className="space-y-3">
       {status && <p className={`rounded-2xl px-4 py-2.5 text-xs font-black ${status.ok ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300" : "bg-rose-50 text-rose-700"}`}>{status.msg}</p>}
+      <HeroTemplateStrip config={config} onChange={setConfig} />
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_330px]">
         <BrowserPreviewFrame urlPath="/#section-hero" actions={actions}>
           <HeroInteractiveCanvas config={config} onChange={setConfig} onSelect={setPanel} />

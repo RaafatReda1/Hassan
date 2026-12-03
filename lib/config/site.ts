@@ -15,6 +15,6 @@ export const siteConfig = {
     url: "https://hassan-elgnedy.com",
   },
   verification: {
-    google: "GOOGLE_SEARCH_CONSOLE_VERIFICATION_TOKEN",
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "AK9X3OtnoPavdduy23nzgqSvfcj_TtS2Rbs-lwHr_2E",
   },
 };
