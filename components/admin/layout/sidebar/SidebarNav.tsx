@@ -9,10 +9,10 @@ import styles from "./sidebar.module.css";
 
 export function SidebarNav({ collapsed }: { collapsed: boolean }) {
   const pathname = usePathname();
-  const { itemRefs, notch, hasAnimated, activeIdx } = useNotchPosition(NAV_ITEMS, pathname, collapsed);
+  const { navRef, itemRefs, notch, hasAnimated, activeIdx } = useNotchPosition(NAV_ITEMS, pathname, collapsed);
 
   return (
-    <nav className={styles.navMenu}>
+    <nav ref={navRef} className={styles.navMenu}>
       {activeIdx !== -1 && (
         <div
           className={`${styles.slidingNotch} ${!hasAnimated ? styles.noTransition : ""}`}
