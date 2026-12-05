@@ -2,27 +2,18 @@
 
 import { useState } from "react";
 import { Sparkles, Loader2, Undo2 } from "lucide-react";
+import { cardSelectCls } from "@/lib/utils/ui-selection";
 import type { BgAiQuality, BgAiProgress } from "@/lib/utils/remove-image-bg";
-
-interface Props {
-  aiBusy: boolean;
-  aiProg: BgAiProgress | null;
-  aiErr: string;
-  hasCutout: boolean;
-  onRunAi: (q: BgAiQuality) => void;
-  onUndoCutout: () => void;
-}
-
+interface Props { aiBusy: boolean; aiProg: BgAiProgress | null; aiErr: string; hasCutout: boolean; onRunAi: (q: BgAiQuality) => void; onUndoCutout: () => void; }
 export function ImageBgAiTab({ aiBusy, aiProg, aiErr, hasCutout, onRunAi, onUndoCutout }: Props) {
   const [quality, setQuality] = useState<BgAiQuality>("isnet_fp16");
-
   return (
     <div className="space-y-3 rounded-2xl border border-slate-200 p-3.5 dark:border-slate-800">
       <div className="grid grid-cols-2 gap-1.5">
-        <button type="button" onClick={() => setQuality("isnet_fp16")} className={`rounded-xl border py-2 text-[11px] font-black cursor-pointer ${quality === "isnet_fp16" ? "border-emerald-600 bg-emerald-50 text-emerald-900" : "border-slate-200 dark:border-slate-700"}`}>
+        <button type="button" aria-pressed={quality === "isnet_fp16"} onClick={() => setQuality("isnet_fp16")} className={`rounded-xl py-2 text-[11px] font-black transition cursor-pointer ${cardSelectCls(quality === "isnet_fp16")}`}>
           دقة فائقة (استوديو)
         </button>
-        <button type="button" onClick={() => setQuality("isnet_quint8")} className={`rounded-xl border py-2 text-[11px] font-black cursor-pointer ${quality === "isnet_quint8" ? "border-emerald-600 bg-emerald-50 text-emerald-900" : "border-slate-200 dark:border-slate-700"}`}>
+        <button type="button" aria-pressed={quality === "isnet_quint8"} onClick={() => setQuality("isnet_quint8")} className={`rounded-xl py-2 text-[11px] font-black transition cursor-pointer ${cardSelectCls(quality === "isnet_quint8")}`}>
           سريع للنت الضعيف
         </button>
       </div>
@@ -40,7 +31,7 @@ export function ImageBgAiTab({ aiBusy, aiProg, aiErr, hasCutout, onRunAi, onUndo
       )}
       {aiErr && <p className="rounded-xl bg-rose-50 p-2 text-[11px] font-bold text-rose-700">{aiErr}</p>}
       {hasCutout && !aiBusy && (
-        <button type="button" onClick={onUndoCutout} className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 py-2 text-xs font-bold hover:bg-slate-50 cursor-pointer">
+        <button type="button" onClick={onUndoCutout} className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 py-2 text-xs font-bold hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer">
           <Undo2 size={13} /> إرجاع الخلفية الأصلية
         </button>
       )}

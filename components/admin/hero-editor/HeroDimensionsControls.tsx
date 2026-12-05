@@ -1,5 +1,6 @@
 "use client";
 
+import { chipCls } from "@/lib/utils/ui-selection";
 import type { HeroConfig } from "@/types/hero-config";
 import { ToggleSwitch } from "@/components/admin/shared/ToggleSwitch";
 
@@ -24,14 +25,14 @@ export function HeroDimensionsControls({ config, onChange }: { config: HeroConfi
       <div>
         <div className="mb-1.5 flex items-center justify-between text-[11px] font-black"><span>ارتفاع وأبعاد الواجهة</span><span dir="ltr" className="text-emerald-700">{h}px</span></div>
         <div className="mb-2 grid grid-cols-4 gap-1">
-          {HEIGHTS.map((p) => <button key={p.val} type="button" onClick={() => onChange({ ...config, heroHeight: p.val })} className={`rounded-lg py-1 text-[10px] font-bold cursor-pointer ${h === p.val ? "bg-[#03231c] text-white" : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200"}`}>{p.label}</button>)}
+          {HEIGHTS.map((p) => <button key={p.val} type="button" aria-pressed={h === p.val} onClick={() => onChange({ ...config, heroHeight: p.val })} className={`rounded-lg py-1 text-[10px] font-bold transition cursor-pointer ${chipCls(h === p.val)}`}>{p.label}</button>)}
         </div>
         <input type="range" min={300} max={760} step={10} value={h} onChange={(e) => onChange({ ...config, heroHeight: Number(e.target.value) })} className="w-full accent-emerald-700" />
       </div>
       {!config.fullWidth && (
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-bold">استدارة حواف الإطار:</span>
-          <div className="flex gap-1">{RADII.map((r) => <button key={r.id} type="button" onClick={() => onChange({ ...config, heroRadius: r.id })} className={`rounded-lg px-2.5 py-1 text-[10px] font-bold cursor-pointer ${(config.heroRadius || "xl") === r.id ? "bg-emerald-700 text-white" : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200"}`}>{r.label}</button>)}</div>
+          <div className="flex gap-1">{RADII.map((r) => <button key={r.id} type="button" aria-pressed={(config.heroRadius || "xl") === r.id} onClick={() => onChange({ ...config, heroRadius: r.id })} className={`rounded-lg px-2.5 py-1 text-[10px] font-bold transition cursor-pointer ${chipCls((config.heroRadius || "xl") === r.id)}`}>{r.label}</button>)}</div>
         </div>
       )}
       <ToggleSwitch label="لوح زجاجي خلف الكلام" checked={Boolean(config.textBackdrop)} onChange={(textBackdrop) => onChange({ ...config, textBackdrop })} hint="يجعل النصوص واضحة جداً فوق أي خلفية" />

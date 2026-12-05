@@ -6,9 +6,7 @@ import type { CMSSection } from "@/types/cms";
 import type { HeroConfig } from "@/types/hero-config";
 import { BrowserPreviewFrame } from "@/components/admin/shared/BrowserPreviewFrame";
 import { HeroEditor } from "@/components/admin/hero-editor/HeroEditor";
-import { SectionEditorialPreview } from "./SectionEditorialPreview";
-import { SectionStatsPreview } from "./SectionStatsPreview";
-import { SectionPillarsPreview } from "./SectionPillarsPreview";
+import { SectionPreviewDispatcher } from "./SectionPreviewDispatcher";
 
 interface Props {
   section: CMSSection; pageSlug: string; heroConfig: HeroConfig;
@@ -45,7 +43,7 @@ export function RealisticSectionStudio({ section, pageSlug, heroConfig, onChange
     <div className="space-y-2.5">
       {status && <p className={`rounded-xl px-4 py-2 text-xs font-black ${status.ok ? "bg-emerald-50 text-emerald-800" : "bg-rose-50 text-rose-700"}`}>{status.msg}</p>}
       <BrowserPreviewFrame urlPath={liveHref} actions={actions}>
-        {section.section_type === "statistics" ? <SectionStatsPreview section={section} onChange={onChange} /> : section.section_type === "pillars" ? <SectionPillarsPreview section={section} onChange={onChange} /> : <SectionEditorialPreview section={section} onChange={onChange} />}
+        <SectionPreviewDispatcher section={section} onChange={onChange} />
       </BrowserPreviewFrame>
     </div>
   );

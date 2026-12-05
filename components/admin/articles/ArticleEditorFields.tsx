@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown, ChevronUp, Calendar } from "lucide-react";
+import { chipCls } from "@/lib/utils/ui-selection";
 import type { Category } from "@/types/article";
 import { ImageDropzone } from "@/components/admin/shared/ImageDropzone";
 
@@ -27,7 +28,7 @@ export function ArticleEditorFields(p: Props) {
       <div>
         <label className="mb-1.5 block text-xs font-black text-slate-800 dark:text-slate-100">اختر تصنيف الخبر</label>
         <div className="flex flex-wrap gap-2">
-          {p.categories.map((c) => <button key={c.id} type="button" onClick={() => p.setCatId(c.id)} className={`rounded-xl px-3.5 py-2 text-xs font-black transition cursor-pointer ${p.catId === c.id ? "bg-[#03231c] text-white shadow-sm ring-2 ring-[#d4af37]/60" : "border border-slate-200 bg-white text-slate-700 hover:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"}`}>{c.name}</button>)}
+          {p.categories.map((c) => <button key={c.id} type="button" aria-pressed={p.catId === c.id} onClick={() => p.setCatId(c.id)} className={`rounded-xl px-3.5 py-2 text-xs font-black transition cursor-pointer ${chipCls(p.catId === c.id)}`}>{c.name}</button>)}
         </div>
       </div>
       <div>

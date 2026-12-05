@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft } from "lucide-react";
+import { PanelRightClose, PanelRightOpen } from "lucide-react";
 import { useSiteLogo } from "@/hooks/useSiteLogo";
 import { LOGO_SHAPE_CLS } from "@/lib/data/logo";
 import styles from "./sidebar.module.css";
@@ -19,14 +19,15 @@ export function SidebarLogo({ collapsed, onToggle }: Props) {
         <img
           src={logo.url || "/HeroImg.png"}
           alt="شعار الإمارة"
-          className={`h-7 w-7 shrink-0 object-contain ${LOGO_SHAPE_CLS[logo.shape]}`}
+          className={`h-8 w-8 shrink-0 border border-[#d4af37]/50 bg-[#03231c]/70 object-contain p-0.5 ${LOGO_SHAPE_CLS[logo.shape]}`}
         />
-        <span className="ms-2 text-xs font-black tracking-tight text-emerald-950">
-          ديوان الإمارة
-        </span>
+        <div className="ms-2.5 flex flex-col leading-tight">
+          <span className="text-xs font-black tracking-tight text-white">ديوان الإمارة</span>
+          <span className="text-[10px] font-bold text-[#d4af37]/85">لوحة الإدارة</span>
+        </div>
       </div>
-      <button onClick={onToggle} className={styles.toggleBtn} aria-label={collapsed ? "توسيع القائمة" : "طي القائمة"}>
-        <ChevronLeft size={20} className={`transition-transform duration-300 ${collapsed ? "rotate-180" : ""}`} />
+      <button onClick={onToggle} type="button" className={styles.toggleBtn} title={collapsed ? "توسيع القائمة" : "تصغير القائمة"} aria-label={collapsed ? "توسيع القائمة" : "تصغير القائمة"}>
+        {collapsed ? <PanelRightOpen size={18} /> : <PanelRightClose size={18} />}
       </button>
     </div>
   );

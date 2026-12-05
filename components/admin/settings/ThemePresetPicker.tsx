@@ -1,6 +1,7 @@
 "use client";
 
-import { Sparkles } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
+import { cardSelectCls } from "@/lib/utils/ui-selection";
 
 const PRESETS = [
   { name: "الزمردي والذهبي (الرسمي)", primary: "#006B4F", secondary: "#D4AF37" },
@@ -19,20 +20,19 @@ export function ThemePresetPicker({ primaryColor, onSelect }: Props) {
     <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900/60 space-y-3">
       <span className="inline-flex items-center gap-1.5 text-xs font-black text-slate-800 dark:text-white"><Sparkles size={14} className="text-amber-500" /> ألوان جاهزة ومنسّقة بنقرة واحدة</span>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        {PRESETS.map((p) => (
-          <button
-            key={p.name}
-            type="button"
-            onClick={() => onSelect(p.primary, p.secondary)}
-            className={`flex items-center gap-2.5 rounded-xl border-2 p-2.5 text-start transition cursor-pointer ${primaryColor.toLowerCase() === p.primary.toLowerCase() ? "border-emerald-600 bg-emerald-50/60 dark:bg-emerald-950/30" : "border-slate-200 hover:border-emerald-400 dark:border-slate-800"}`}
-          >
-            <div className="flex -space-x-1.5 space-x-reverse">
-              <span style={{ backgroundColor: p.primary }} className="h-6 w-6 rounded-full border-2 border-white shadow-xs" />
-              <span style={{ backgroundColor: p.secondary }} className="h-6 w-6 rounded-full border-2 border-white shadow-xs" />
-            </div>
-            <span className="text-xs font-black text-slate-800 dark:text-slate-100">{p.name}</span>
-          </button>
-        ))}
+        {PRESETS.map((p) => {
+          const isActive = primaryColor.toLowerCase() === p.primary.toLowerCase();
+          return (
+            <button key={p.name} type="button" onClick={() => onSelect(p.primary, p.secondary)} className={`flex items-center gap-2.5 rounded-xl p-2.5 text-start transition cursor-pointer ${cardSelectCls(isActive)}`}>
+              <div className="flex -space-x-1.5 space-x-reverse">
+                <span style={{ backgroundColor: p.primary }} className="h-6 w-6 rounded-full border-2 border-white shadow-xs" />
+                <span style={{ backgroundColor: p.secondary }} className="h-6 w-6 rounded-full border-2 border-white shadow-xs" />
+              </div>
+              <span className="text-xs font-black text-slate-800 dark:text-slate-100">{p.name}</span>
+              {isActive && <Check size={14} className="ms-auto shrink-0 text-emerald-600 dark:text-emerald-400" />}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

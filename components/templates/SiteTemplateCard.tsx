@@ -10,7 +10,7 @@ export function SiteTemplateCard({ tpl, active, onPick, compact }: Props) {
     <button
       type="button"
       onClick={() => onPick(tpl)}
-      className={`group relative flex flex-col overflow-hidden rounded-2xl border-2 text-start transition cursor-pointer ${active ? "border-emerald-600 ring-4 ring-emerald-500/15 shadow-md" : "border-slate-200 hover:border-emerald-400 dark:border-slate-800"}`}
+      className={`group relative flex flex-col overflow-hidden rounded-2xl border-2 text-start transition cursor-pointer ${active ? "border-emerald-600 ring-4 ring-emerald-500/20 shadow-md dark:border-emerald-400 dark:ring-emerald-400/25" : "border-slate-200 hover:border-emerald-400 dark:border-slate-700/80 dark:hover:border-emerald-500"}`}
     >
       <div style={{ backgroundColor: tpl.surface }} className={`w-full p-2.5 ${compact ? "h-20" : "h-28"} flex flex-col gap-1.5`}>
         <div style={{ backgroundColor: tpl.headerTheme === "dark" || tpl.headerTheme === "emerald" ? tpl.primary : "#ffffff" }} className="flex h-3.5 items-center justify-between rounded-md px-1.5 shadow-2xs">

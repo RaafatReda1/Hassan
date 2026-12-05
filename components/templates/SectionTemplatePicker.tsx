@@ -1,6 +1,7 @@
 "use client";
 
 import { LayoutTemplate, Check } from "lucide-react";
+import { cardSelectCls } from "@/lib/utils/ui-selection";
 import { SECTION_TEMPLATES, type SectionTemplate, type SectionTemplateId } from "@/lib/templates/section-templates";
 
 interface Props {
@@ -22,7 +23,7 @@ export function SectionTemplatePicker({ active = "classic", onSelect }: Props) {
               key={tpl.id}
               type="button"
               onClick={() => onSelect(tpl)}
-              className={`relative flex items-center gap-2 rounded-xl border-2 px-2.5 py-1.5 text-start transition cursor-pointer ${isSelected ? "border-emerald-600 bg-emerald-50/70 shadow-2xs dark:bg-emerald-950/40" : "border-slate-200 bg-white hover:border-emerald-400 dark:border-slate-800 dark:bg-slate-900"}`}
+              className={`relative flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-start transition cursor-pointer ${cardSelectCls(isSelected)}`}
             >
               <span
                 style={{ backgroundColor: tpl.previewBg, borderColor: tpl.previewBorder }}
@@ -32,7 +33,7 @@ export function SectionTemplatePicker({ active = "classic", onSelect }: Props) {
                 <span className="h-0.5 w-3/4 rounded-full bg-slate-400/60" />
               </span>
               <span className="truncate text-[10px] font-black text-slate-800 dark:text-slate-100">{tpl.name}</span>
-              {isSelected && <Check size={11} className="ms-auto shrink-0 text-emerald-600" />}
+              {isSelected && <Check size={11} className="ms-auto shrink-0 text-emerald-600 dark:text-emerald-400" />}
             </button>
           );
         })}

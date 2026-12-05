@@ -1,8 +1,7 @@
 "use client";
 
+import { Fragment } from "react";
 import { usePathname } from "next/navigation";
-import { LogOut } from "lucide-react";
-import { supabase } from "@/lib/supabase/client";
 import { SidebarNavItem } from "./SidebarNavItem";
 import { useNotchPosition } from "./useNotchPosition";
 import { NAV_ITEMS } from "./nav-items";
@@ -12,11 +11,6 @@ export function SidebarNav({ collapsed }: { collapsed: boolean }) {
   const pathname = usePathname();
   const { itemRefs, notch, hasAnimated, activeIdx } = useNotchPosition(NAV_ITEMS, pathname, collapsed);
 
-  const handleLogout = async () => {
-    await supabase.auth.signOut();
-    window.location.href = "/";
-  };
-
   return (
     <nav className={styles.navMenu}>
       {activeIdx !== -1 && (
@@ -25,23 +19,19 @@ export function SidebarNav({ collapsed }: { collapsed: boolean }) {
           style={{ transform: `translateY(${notch.top}px)`, height: `${notch.height}px` }}
         />
       )}
-      {NAV_ITEMS.map((item, idx) => (
-        <SidebarNavItem
-          key={item.path}
-          ref={(el) => { itemRefs.current[idx] = el; }}
-          item={item}
-          collapsed={collapsed}
-        />
-      ))}
-      <button
-        onClick={handleLogout}
-        type="button"
-        className={`${styles.navItem} w-full text-start text-rose-300 hover:text-white cursor-pointer mt-2`}
-        title={collapsed ? "تسجيل الخروج" : ""}
-      >
-        <span className={styles.icon}><LogOut size={20} /></span>
-        {!collapsed && <span className={styles.label}>تسجيل الخروج</span>}
-      </button>
+      {NAV_ITEMS.map((item, idx) => {
+        const showGroup = idx === 0 || NAV_ITEMS[idx - 1].group !== item.group;
+        return (
+          <Fragment key={item.path}>
+            {showGroup && (!collapsed ? <span className={styles.groupTitle}>{item.group}</span> : idx > 0 && <span className={styles.groupDivider} />)}
+            <SidebarNavItem
+              ref={(el) => { itemRefs.current[idx] = el; }}
+              item={item}
+              collapsed={collapsed}
+            />
+          </Fragment>
+        );
+      })}
     </nav>
   );
 }

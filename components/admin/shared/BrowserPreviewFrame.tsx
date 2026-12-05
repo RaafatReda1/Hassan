@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Monitor, Smartphone, Globe } from "lucide-react";
+import { tabPillCls } from "@/lib/utils/ui-selection";
 
 interface Props {
   urlPath?: string;
@@ -27,9 +28,9 @@ export function BrowserPreviewFrame({ urlPath = "", actions, children }: Props) 
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex rounded-xl border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-700 dark:bg-slate-800">
-            <button type="button" onClick={() => setViewport("desktop")} className={`rounded-lg p-1.5 cursor-pointer ${viewport === "desktop" ? "bg-white text-emerald-700 shadow-2xs dark:bg-slate-900" : "text-slate-400"}`} title="عرض الكمبيوتر"><Monitor size={14} /></button>
-            <button type="button" onClick={() => setViewport("mobile")} className={`rounded-lg p-1.5 cursor-pointer ${viewport === "mobile" ? "bg-white text-emerald-700 shadow-2xs dark:bg-slate-900" : "text-slate-400"}`} title="عرض الجوال"><Smartphone size={14} /></button>
+          <div className="flex gap-0.5 rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800">
+            <button type="button" aria-pressed={viewport === "desktop"} onClick={() => setViewport("desktop")} className={`rounded-lg p-1.5 transition cursor-pointer ${tabPillCls(viewport === "desktop")}`} title="عرض الكمبيوتر"><Monitor size={14} /></button>
+            <button type="button" aria-pressed={viewport === "mobile"} onClick={() => setViewport("mobile")} className={`rounded-lg p-1.5 transition cursor-pointer ${tabPillCls(viewport === "mobile")}`} title="عرض الجوال"><Smartphone size={14} /></button>
           </div>
           {actions}
         </div>

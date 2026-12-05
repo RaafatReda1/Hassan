@@ -1,6 +1,7 @@
 "use client";
 
 import { Palette, Image as ImageIcon } from "lucide-react";
+import { SEGMENT_TRACK, tabPillCls, cardSelectCls } from "@/lib/utils/ui-selection";
 import type { HeroConfig } from "@/types/hero-config";
 import { ImageDropzone } from "@/components/admin/shared/ImageDropzone";
 import { HeroCoverControls } from "./HeroCoverControls";
@@ -19,13 +20,13 @@ export function HeroTabBackground({ config, onChange }: { config: HeroConfig; on
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-2 gap-2">
-        <button type="button" onClick={() => onChange({ ...config, bgMode: "solid" })} className={`flex items-center justify-center gap-1.5 rounded-2xl border-2 p-2.5 text-xs font-black cursor-pointer ${config.bgMode === "solid" ? "border-emerald-600 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/50 dark:text-white" : "border-slate-200 dark:border-slate-800"}`}><Palette size={15} /> لون ثابت</button>
-        <button type="button" onClick={() => onChange({ ...config, bgMode: "cover", textColor: "light", fullWidth: true, heroRadius: "none" })} className={`flex items-center justify-center gap-1.5 rounded-2xl border-2 p-2.5 text-xs font-black cursor-pointer ${config.bgMode === "cover" ? "border-emerald-600 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/50 dark:text-white" : "border-slate-200 dark:border-slate-800"}`}><ImageIcon size={15} /> صورة غلاف</button>
+        <button type="button" onClick={() => onChange({ ...config, bgMode: "solid", templateId: undefined })} className={`flex items-center justify-center gap-1.5 rounded-2xl p-2.5 text-xs font-black transition cursor-pointer ${cardSelectCls(config.bgMode === "solid")}`}><Palette size={15} /> لون ثابت</button>
+        <button type="button" onClick={() => onChange({ ...config, bgMode: "cover", textColor: "light", fullWidth: true, heroRadius: "none", templateId: undefined })} className={`flex items-center justify-center gap-1.5 rounded-2xl p-2.5 text-xs font-black transition cursor-pointer ${cardSelectCls(config.bgMode === "cover")}`}><ImageIcon size={15} /> صورة غلاف</button>
       </div>
       {config.bgMode === "solid" ? (
         <div className="space-y-2.5">
           <div className="grid grid-cols-3 gap-1.5">
-            {COLORS.map((c) => <button key={c.hex} type="button" onClick={() => onChange({ ...config, bgColor: c.hex, textColor: c.text })} className={`flex items-center gap-1.5 rounded-xl border p-2 text-[10px] font-bold cursor-pointer ${config.bgColor === c.hex ? "border-emerald-600 ring-2 ring-emerald-500/30" : "border-slate-200 dark:border-slate-700"}`}><span style={{ backgroundColor: c.hex }} className="h-4 w-4 shrink-0 rounded-full border border-slate-300" /><span className="truncate">{c.label}</span></button>)}
+            {COLORS.map((c) => <button key={c.hex} type="button" onClick={() => onChange({ ...config, bgColor: c.hex, textColor: c.text })} className={`flex items-center gap-1.5 rounded-xl p-2 text-[10px] font-bold transition cursor-pointer ${cardSelectCls((config.bgColor || "").toLowerCase() === c.hex.toLowerCase())}`}><span style={{ backgroundColor: c.hex }} className="h-4 w-4 shrink-0 rounded-full border border-slate-300 dark:border-slate-600" /><span className="truncate">{c.label}</span></button>)}
           </div>
           <label className="flex items-center gap-2 text-xs font-bold"><span>لون خاص:</span><input type="color" value={config.bgColor} onChange={(e) => onChange({ ...config, bgColor: e.target.value })} className="h-8 w-12 cursor-pointer rounded-lg border" /></label>
         </div>
@@ -38,9 +39,9 @@ export function HeroTabBackground({ config, onChange }: { config: HeroConfig; on
       <HeroDimensionsControls config={config} onChange={onChange} />
       <div className="flex items-center justify-between rounded-xl border border-slate-200 p-2.5 dark:border-slate-800">
         <span className="text-[11px] font-bold">لون النص:</span>
-        <div className="flex gap-1.5">
-          <button type="button" onClick={() => onChange({ ...config, textColor: "dark" })} className={`rounded-lg px-3 py-1 text-[11px] font-bold cursor-pointer ${config.textColor === "dark" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`}>أسود</button>
-          <button type="button" onClick={() => onChange({ ...config, textColor: "light" })} className={`rounded-lg px-3 py-1 text-[11px] font-bold cursor-pointer ${config.textColor === "light" ? "bg-emerald-700 text-white" : "bg-slate-100 text-slate-700"}`}>أبيض</button>
+        <div className={SEGMENT_TRACK}>
+          <button type="button" aria-pressed={config.textColor === "dark"} onClick={() => onChange({ ...config, textColor: "dark" })} className={`rounded-lg px-3 py-1 text-[11px] font-black transition cursor-pointer ${tabPillCls(config.textColor === "dark")}`}>أسود</button>
+          <button type="button" aria-pressed={config.textColor === "light"} onClick={() => onChange({ ...config, textColor: "light" })} className={`rounded-lg px-3 py-1 text-[11px] font-black transition cursor-pointer ${tabPillCls(config.textColor === "light")}`}>أبيض</button>
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { supabase } from "@/lib/supabase/client";
 import type { CMSSection } from "@/types/cms";
-import { DEFAULT_PAGES } from "./cms-pages";
+import { DEFAULT_PAGES } from "./cms-defaults";
+import { syncSectionSideEffects } from "./cms-sync";
 
 export async function ensurePageInDb(slug: string, title?: string): Promise<{ id: number | null; error?: string }> {
   const { data: found, error: selErr } = await supabase.from("pages").select("id").eq("slug", slug).maybeSingle();
@@ -27,6 +28,7 @@ export async function saveSection(section: CMSSection, pageSlug = "home"): Promi
       ? await supabase.from("page_sections").update(payload).eq("id", byType.id).select("*").single()
       : await supabase.from("page_sections").insert(payload).select("*").single();
     if (res.error) return { ok: false, error: `خطأ بالحفظ: ${res.error.message}` };
+    await syncSectionSideEffects(section);
     return { ok: true, saved: res.data as CMSSection };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "فشل الاتصال بقاعدة البيانات" };

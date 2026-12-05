@@ -1,5 +1,6 @@
 "use client";
 
+import { chipCls } from "@/lib/utils/ui-selection";
 import type { HeroConfig } from "@/types/hero-config";
 
 function SliderRow({ label, val, min, max, unit, onChange }: { label: string; val: number; min: number; max: number; unit: string; onChange: (v: number) => void }) {
@@ -18,8 +19,8 @@ export function HeroCoverControls({ config, onChange }: { config: HeroConfig; on
       <div className="space-y-1.5">
         <span className="block text-[11px] font-black text-slate-700 dark:text-slate-200">طريقة احتواء صورة الخلفية:</span>
         <div className="grid grid-cols-2 gap-1.5">
-          <button type="button" onClick={() => onChange({ ...config, coverFit: "cover" })} className={`rounded-xl py-2 text-[11px] font-black cursor-pointer ${fit === "cover" ? "bg-[#03231c] text-white" : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200"}`}>ملء الإطار كامل</button>
-          <button type="button" onClick={() => onChange({ ...config, coverFit: "contain", coverZoom: 100 })} className={`rounded-xl py-2 text-[11px] font-black cursor-pointer ${fit === "contain" ? "bg-[#03231c] text-white" : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200"}`}>كاملة بدون قصّ</button>
+          <button type="button" aria-pressed={fit === "cover"} onClick={() => onChange({ ...config, coverFit: "cover" })} className={`rounded-xl py-2 text-[11px] font-black transition cursor-pointer ${chipCls(fit === "cover")}`}>ملء الإطار كامل</button>
+          <button type="button" aria-pressed={fit === "contain"} onClick={() => onChange({ ...config, coverFit: "contain", coverZoom: 100 })} className={`rounded-xl py-2 text-[11px] font-black transition cursor-pointer ${chipCls(fit === "contain")}`}>كاملة بدون قصّ</button>
         </div>
       </div>
       {fit === "cover" && (

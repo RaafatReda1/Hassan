@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Search, X, Sparkles } from "lucide-react";
+import { cardSelectCls } from "@/lib/utils/ui-selection";
 import { PILLAR_ICONS } from "@/components/home/pillars/pillar-icons";
 
 interface Props {
@@ -32,7 +33,7 @@ export function IconPickerPopover({ selected, onPick, onClose }: Props) {
                 key={ic.key}
                 type="button"
                 onClick={() => onPick(ic.key)}
-                className={`flex flex-col items-center gap-1.5 rounded-2xl border-2 p-2.5 transition cursor-pointer ${(selected || "crest") === ic.key ? "border-emerald-600 bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300" : "border-slate-100 text-slate-600 hover:border-emerald-400 hover:text-emerald-700 dark:border-slate-800 dark:text-slate-300"}`}
+                className={`flex flex-col items-center gap-1.5 rounded-2xl p-2.5 transition cursor-pointer ${cardSelectCls((selected || "crest") === ic.key)}`}
               >
                 {ic.render("h-5 w-5")}
                 <span className="text-[10px] font-bold">{ic.label}</span>

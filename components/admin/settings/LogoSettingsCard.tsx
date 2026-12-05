@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Loader2, Sparkles } from "lucide-react";
+import { chipCls } from "@/lib/utils/ui-selection";
 import { DEFAULT_SITE_LOGO, fetchSiteLogo, saveSiteLogo, LOGO_SHAPE_CLS, type SiteLogoConfig, type HeaderTheme } from "@/lib/data/logo";
 import { ImageDropzone } from "@/components/admin/shared/ImageDropzone";
 import { ToggleSwitch } from "@/components/admin/shared/ToggleSwitch";
@@ -11,16 +12,13 @@ const THEMES: { id: HeaderTheme; l: string }[] = [{ id: "default", l: "تلقا�
 
 export function LogoSettingsCard({ onSaved }: { onSaved?: () => void }) {
   const [logo, setLogo] = useState<SiteLogoConfig>(DEFAULT_SITE_LOGO);
-  const [saving, setSaving] = useState(false);
-  const [msg, setMsg] = useState("");
-
+  const [saving, setSaving] = useState(false), [msg, setMsg] = useState("");
   useEffect(() => { fetchSiteLogo().then(setLogo); }, []);
 
   const handleSave = async () => {
     setSaving(true); setMsg("");
     const res = await saveSiteLogo({ ...logo, url: logo.url || "/HeroImg.png" });
-    setSaving(false);
-    setMsg(res.ok ? "تم تحديث الهيدر والشعار في جميع أنحاء الموقع!" : res.error || "تعذر الحفظ");
+    setSaving(false); setMsg(res.ok ? "تم تحديث الهيدر والشعار في جميع أنحاء الموقع!" : res.error || "تعذر الحفظ");
     if (res.ok) onSaved?.();
   };
 
@@ -41,9 +39,9 @@ export function LogoSettingsCard({ onSaved }: { onSaved?: () => void }) {
       {logo.showLogoImage && <ImageDropzone label="صورة الشعار (ارفع صورة جديدة أو عدّلها وقصّها)" value={logo.url} onChange={(url) => setLogo({ ...logo, url })} />}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div><div className="flex justify-between text-[11px] font-bold"><span>حجم الشعار</span><span dir="ltr" className="text-emerald-700">{logo.size}px</span></div><input type="range" min={28} max={68} value={logo.size} onChange={(e) => setLogo({ ...logo, size: Number(e.target.value) })} className="mt-1 w-full accent-emerald-700" /></div>
-        <div className="flex items-center justify-between gap-1"><span className="text-[11px] font-bold">الشكل:</span><div className="flex gap-1">{SHAPES.map((s) => <button key={s.id} type="button" onClick={() => setLogo({ ...logo, shape: s.id })} className={`rounded-lg px-2.5 py-1 text-[11px] font-bold cursor-pointer ${logo.shape === s.id ? "bg-[#03231c] text-white" : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200"}`}>{s.l}</button>)}</div></div>
+        <div className="flex items-center justify-between gap-1"><span className="text-[11px] font-bold">الشكل:</span><div className="flex gap-1">{SHAPES.map((s) => <button key={s.id} type="button" aria-pressed={logo.shape === s.id} onClick={() => setLogo({ ...logo, shape: s.id })} className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${chipCls(logo.shape === s.id)}`}>{s.l}</button>)}</div></div>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-[11px] font-bold">لون شريط الهيدر:</span><div className="flex flex-wrap gap-1">{THEMES.map((t) => <button key={t.id} type="button" onClick={() => setLogo({ ...logo, headerTheme: t.id })} className={`rounded-lg px-2.5 py-1 text-[11px] font-bold cursor-pointer ${logo.headerTheme === t.id ? "bg-[#03231c] text-white" : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200"}`}>{t.l}</button>)}</div></div>
+      <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-[11px] font-bold">لون شريط الهيدر:</span><div className="flex flex-wrap gap-1">{THEMES.map((t) => <button key={t.id} type="button" aria-pressed={logo.headerTheme === t.id} onClick={() => setLogo({ ...logo, headerTheme: t.id })} className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${chipCls(logo.headerTheme === t.id)}`}>{t.l}</button>)}</div></div>
       {msg && <p className="text-xs font-black text-emerald-700 dark:text-emerald-400">{msg}</p>}
       <button disabled={saving} type="button" onClick={handleSave} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#03231c] py-2.5 text-xs font-black text-white shadow hover:bg-emerald-900 cursor-pointer">{saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} className="text-[#d4af37]" />} {saving ? "جاري الحفظ..." : "حفظ الهيدر والشعار"}</button>
     </div>

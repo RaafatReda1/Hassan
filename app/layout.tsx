@@ -10,25 +10,24 @@ import "./globals.css";
 export const viewport: Viewport = { themeColor: "#03231c", width: "device-width", initialScale: 1 };
 
 const ogUrl = toAbsoluteUrl(siteConfig.defaultOgImage);
-const sqUrl = toAbsoluteUrl(siteConfig.squareIcon);
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: siteConfig.defaultTitle, template: siteConfig.titleTemplate },
+  applicationName: siteConfig.name, title: { default: siteConfig.defaultTitle, template: siteConfig.titleTemplate },
   description: siteConfig.description,
   keywords: siteConfig.keywords,
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.clanName,
   manifest: "/manifest.webmanifest",
-  icons: { icon: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }, { url: "/icon-512.png", sizes: "512x512", type: "image/png" }], shortcut: "/icon-192.png", apple: "/icon-512.png" },
+  icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" }, { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }], shortcut: "/favicon.ico", apple: "/icon-192.png" },
   verification: { google: siteConfig.verification.google },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: {
     type: "website", locale: siteConfig.locale, url: siteConfig.url,
-    siteName: `${siteConfig.name} — ${siteConfig.clanName}`,
+    siteName: siteConfig.name,
     title: siteConfig.defaultTitle, description: siteConfig.description,
-    images: [{ url: ogUrl, secureUrl: ogUrl, width: 1200, height: 630, type: "image/jpeg", alt: siteConfig.defaultTitle }, { url: sqUrl, width: 512, height: 512, type: "image/png", alt: siteConfig.name }],
+    images: [{ url: ogUrl, secureUrl: ogUrl, width: 1200, height: 630, type: "image/jpeg", alt: siteConfig.defaultTitle }],
   },
   twitter: { card: "summary_large_image", title: siteConfig.defaultTitle, description: siteConfig.description, images: [{ url: ogUrl, alt: siteConfig.defaultTitle }] },
 };

@@ -1,6 +1,7 @@
 "use client";
 
 import { Plus, Trash2 } from "lucide-react";
+import { chipCls } from "@/lib/utils/ui-selection";
 import type { CMSPage } from "@/types/cms";
 
 const CORE = new Set(["home", "profile", "clan"]);
@@ -20,13 +21,13 @@ export function PageTabs({ pages, activePageId, onSelect, onNewPage, onDeletePag
         {pages.map((p) => {
           const isActive = p.id === activePageId;
           return (
-            <div key={p.slug} className={`inline-flex items-center gap-1 rounded-xl border transition ${isActive ? "border-[#03231c] bg-[#03231c] text-white shadow-xs" : "border-slate-200/80 bg-white text-slate-700 hover:border-emerald-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"}`}>
+            <div key={p.slug} className={`inline-flex items-center gap-1 rounded-xl transition ${chipCls(isActive)}`}>
               <button onClick={() => onSelect(p.id)} type="button" className="px-4 py-2 text-xs font-black cursor-pointer">
                 <span>{p.title}</span>
                 <span className="ms-1.5 text-[10px] opacity-65">/{p.slug === "home" ? "" : p.slug}</span>
               </button>
               {!CORE.has(p.slug) && (
-                <button type="button" onClick={() => onDeletePage(p)} title="حذف الصفحة" className="pe-2.5 text-rose-400 hover:text-rose-600 cursor-pointer"><Trash2 size={13} /></button>
+                <button type="button" onClick={() => onDeletePage(p)} title="حذف الصفحة" className={`pe-2.5 cursor-pointer ${isActive ? "text-rose-200 hover:text-white" : "text-rose-400 hover:text-rose-600"}`}><Trash2 size={13} /></button>
               )}
             </div>
           );

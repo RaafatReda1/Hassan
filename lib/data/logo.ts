@@ -3,25 +3,14 @@ import { supabase } from "@/lib/supabase/client";
 export type HeaderTheme = "default" | "emerald" | "white" | "dark";
 
 export interface SiteLogoConfig {
-  url: string;
-  size: number;
-  shape: "circle" | "rounded" | "square";
-  brandName: string;
-  brandSubtitle: string;
-  showLogoImage: boolean;
-  showSubtitle: boolean;
-  headerTheme: HeaderTheme;
+  url: string; size: number; shape: "circle" | "rounded" | "square";
+  brandName: string; brandSubtitle: string; showLogoImage: boolean; showSubtitle: boolean; headerTheme: HeaderTheme;
 }
 
 export const DEFAULT_SITE_LOGO: SiteLogoConfig = {
-  url: "/HeroImg.png",
-  size: 44,
-  shape: "rounded",
-  brandName: "حسن الفرحات الجنيدي",
-  brandSubtitle: "الأمانة العامة • رئاسة الإمارة الجنيدية",
-  showLogoImage: true,
-  showSubtitle: true,
-  headerTheme: "default",
+  url: "/HeroImg.png", size: 44, shape: "rounded",
+  brandName: "حسن الفرحات الجنيدي", brandSubtitle: "الأمانة العامة • رئاسة الإمارة الجنيدية",
+  showLogoImage: true, showSubtitle: true, headerTheme: "default",
 };
 
 export const LOGO_SHAPE_CLS = { circle: "rounded-full", rounded: "rounded-2xl", square: "rounded-md" } as const;

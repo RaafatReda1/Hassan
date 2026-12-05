@@ -9,9 +9,7 @@ import { HeroTemplateStrip } from "@/components/templates/HeroTemplateStrip";
 import { HeroInteractiveCanvas } from "@/components/admin/hero-editor/HeroInteractiveCanvas";
 import { HeroInspectorDrawer } from "@/components/admin/hero-editor/HeroInspectorDrawer";
 import type { HeroPanel } from "@/components/admin/hero-editor/HeroCanvasParts";
-import { SectionEditorialPreview } from "@/components/admin/pages/SectionEditorialPreview";
-import { SectionStatsPreview } from "@/components/admin/pages/SectionStatsPreview";
-import { SectionPillarsPreview } from "@/components/admin/pages/SectionPillarsPreview";
+import { SectionPreviewDispatcher } from "@/components/admin/pages/SectionPreviewDispatcher";
 import type { CMSSection } from "@/types/cms";
 import type { HeroConfig } from "@/types/hero-config";
 
@@ -46,7 +44,7 @@ export function InlineSectionEditor({ sectionType, label, pageSlug, section, onD
         <div className="flex items-center gap-2"><button type="button" onClick={onDone} className="inline-flex items-center gap-1 rounded-xl bg-white/10 px-3 py-1.5 text-xs font-bold hover:bg-white/20 cursor-pointer"><X size={14} /> إلغاء</button><button disabled={saving} type="button" onClick={handleSave} className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-1.5 text-xs font-black text-white shadow hover:bg-emerald-500 cursor-pointer">{saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} {saving ? "جاري الحفظ..." : "حفظ التعديلات"}</button></div>
       </div>
       {err && <p className="bg-rose-50 px-5 py-2 text-xs font-black text-rose-700">{err}</p>}
-      {sectionType === "hero" ? (heroCfg ? <div className="space-y-3 p-4"><HeroTemplateStrip config={heroCfg} onChange={setHeroCfg} /><div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_320px]"><div className="@container overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800"><HeroInteractiveCanvas config={heroCfg} onChange={setHeroCfg} onSelect={setPanel} /></div><HeroInspectorDrawer panel={panel} setPanel={setPanel} config={heroCfg} onChange={setHeroCfg} /></div></div> : <p className="py-12 text-center text-xs font-bold text-slate-500">جاري تجهيز المحرر...</p>) : draft && sectionType === "pillars" ? <SectionPillarsPreview section={draft} onChange={setDraft} /> : draft && sectionType === "statistics" ? <SectionStatsPreview section={draft} onChange={setDraft} /> : draft ? <SectionEditorialPreview section={draft} onChange={setDraft} /> : null}
+      {sectionType === "hero" ? (heroCfg ? <div className="space-y-3 p-4"><HeroTemplateStrip config={heroCfg} onChange={setHeroCfg} /><div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_320px]"><div className="@container overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800"><HeroInteractiveCanvas config={heroCfg} onChange={setHeroCfg} onSelect={setPanel} /></div><HeroInspectorDrawer panel={panel} setPanel={setPanel} config={heroCfg} onChange={setHeroCfg} /></div></div> : <p className="py-12 text-center text-xs font-bold text-slate-500">جاري تجهيز المحرر...</p>) : draft ? <SectionPreviewDispatcher section={draft} onChange={setDraft} /> : null}
     </div>
   );
 }

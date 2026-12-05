@@ -15,7 +15,7 @@ export default async function AdminSettingsPage() {
     <div className="space-y-6">
       <div>
         <h2 className="text-xl font-black text-slate-900 dark:text-white">إعدادات الموقع العامة</h2>
-        <p className="text-xs text-slate-500">التحكم في اسم الموقع، الألوان الرئيسية، وحسابات التواصل الاجتماعي الرسمية.</p>
+        <p className="text-xs text-slate-500">تحكم مبسّط وشامل في الهوية، المظهر، التواصل، والظهور في Google من مكان واحد.</p>
       </div>
       <SiteSettingsManager initialSettings={settings} />
     </div>

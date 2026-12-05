@@ -32,7 +32,7 @@ export function SectionEditorialPreview({ section, onChange }: { section: CMSSec
           </div>
           <div className="mx-auto max-w-xl">
             {editImg ? (
-              <div className="rounded-2xl bg-white p-3 text-slate-900 shadow-lg"><ImageDropzone label="صورة القسم (اختياري)" value={c.image || ""} onChange={(url) => { patch("image", url); setEditImg(false); }} /></div>
+              <div className="rounded-2xl border border-slate-200 bg-white p-3.5 text-slate-900 shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"><ImageDropzone label="صورة القسم (اختياري)" value={c.image || ""} onChange={(url) => { patch("image", url); setEditImg(false); }} /></div>
             ) : c.image ? (
               <div onClick={() => setEditImg(true)} className="group relative cursor-pointer overflow-hidden rounded-2xl border-2 border-transparent hover:border-dashed hover:border-emerald-500">
                 <SmartImage src={c.image} alt={c.title || "صورة القسم"} className="h-64 w-full" />

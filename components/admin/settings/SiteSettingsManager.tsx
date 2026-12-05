@@ -3,46 +3,34 @@
 import { useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 import type { SiteSettings } from "@/types/cms";
-import { updateSiteSettings } from "@/lib/data/settings";
-import { SiteTemplateGallery } from "@/components/templates/SiteTemplateGallery";
-import { SettingsSectionGeneral } from "./SettingsSectionGeneral";
+import { useSettingsState } from "./useSettingsState";
+import { SettingsTabs, type SettingsTab } from "./SettingsTabs";
+import { SettingsTabIdentity } from "./SettingsTabIdentity";
+import { SettingsTabAppearance } from "./SettingsTabAppearance";
 import { SettingsSectionSocial } from "./SettingsSectionSocial";
+import { SettingsTabSeo } from "./SettingsTabSeo";
 import { ThemeLivePreview } from "./ThemeLivePreview";
-import { LogoSettingsCard } from "./LogoSettingsCard";
 
 export function SiteSettingsManager({ initialSettings }: { initialSettings: SiteSettings }) {
-  const [siteName, setSiteName] = useState(initialSettings.site_name || "");
-  const [primaryColor, setPrimaryColor] = useState(initialSettings.primary_color || "#006B4F");
-  const [secondaryColor, setSecondaryColor] = useState(initialSettings.secondary_color || "#D4AF37");
-  const [facebook, setFacebook] = useState(initialSettings.social_links?.facebook || "");
-  const [telegram, setTelegram] = useState(initialSettings.social_links?.telegram || "");
-  const [phone, setPhone] = useState(initialSettings.contact_info?.phone || "");
-  const [address, setAddress] = useState(initialSettings.contact_info?.address || "");
-  const [saving, setSaving] = useState(false);
-  const [savedSuccess, setSavedSuccess] = useState(false);
-
-  const handleSave = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSaving(true);
-    await updateSiteSettings({ site_name: siteName, primary_color: primaryColor, secondary_color: secondaryColor, social_links: { ...initialSettings.social_links, facebook, telegram }, contact_info: { ...initialSettings.contact_info, phone, address } });
-    document.documentElement.style.setProperty("--site-primary", primaryColor);
-    document.documentElement.style.setProperty("--site-secondary", secondaryColor);
-    setSaving(false); setSavedSuccess(true);
-    setTimeout(() => setSavedSuccess(false), 3000);
-  };
+  const [tab, setTab] = useState<SettingsTab>("identity");
+  const s = useSettingsState(initialSettings);
 
   return (
-    <form onSubmit={handleSave} className="space-y-5">
-      <SiteTemplateGallery onApplied={(tpl) => { setPrimaryColor(tpl.primary); setSecondaryColor(tpl.secondary); }} />
-      <LogoSettingsCard />
-      <ThemeLivePreview siteName={siteName} primaryColor={primaryColor} secondaryColor={secondaryColor} phone={phone} address={address} />
-      <SettingsSectionGeneral siteName={siteName} setSiteName={setSiteName} primaryColor={primaryColor} setPrimaryColor={setPrimaryColor} secondaryColor={secondaryColor} setSecondaryColor={setSecondaryColor} />
-      <SettingsSectionSocial facebook={facebook} setFacebook={setFacebook} telegram={telegram} setTelegram={setTelegram} phone={phone} setPhone={setPhone} address={address} setAddress={setAddress} />
-      <div className="flex items-center justify-end gap-3 pt-1">
-        {savedSuccess && <span className="flex items-center gap-1 text-xs font-black text-emerald-600"><Check size={14} /> تم حفظ الإعدادات والألوان بنجاح!</span>}
-        <button disabled={saving} type="submit" className="inline-flex items-center gap-2 rounded-2xl bg-emerald-700 px-6 py-3 text-xs font-black text-white shadow-md hover:bg-emerald-800 cursor-pointer">
-          {saving ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} />}
-          <span>{saving ? "جاري الحفظ..." : "حفظ الإعدادات والألوان"}</span>
+    <form onSubmit={s.saveAll} className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_340px]">
+      <div className="space-y-4">
+        <SettingsTabs active={tab} onChange={setTab} />
+        {tab === "identity" && <SettingsTabIdentity logo={s.logo} onChange={s.setLogo} />}
+        {tab === "appearance" && <SettingsTabAppearance templateId={s.templateId} primary={s.primary} secondary={s.secondary} onTemplate={s.applyTemplate} onPrimary={s.setPrimary} onSecondary={s.setSecondary} />}
+        {tab === "contact" && <SettingsSectionSocial address={s.contact.address} phone={s.contact.phone} email={s.contact.email} facebook={s.contact.facebook} telegram={s.contact.telegram} youtube={s.contact.youtube} x={s.contact.x} onPatch={s.patchContact} />}
+        {tab === "seo" && <SettingsTabSeo copyright={s.contact.footerCopyright} bio={s.contact.footerBio} onPatch={s.patchContact} />}
+      </div>
+      <div className="space-y-3 xl:sticky xl:top-6 self-start">
+        <ThemeLivePreview logo={s.logo} primaryColor={s.primary} secondaryColor={s.secondary} phone={s.contact.phone} address={s.contact.address} footerCopyright={s.contact.footerCopyright} />
+        {s.dirty && !s.savedMsg && <p className="rounded-xl bg-amber-50 px-3 py-2 text-center text-[11px] font-black text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">لديك تعديلات غير محفوظة — اضغط حفظ لاعتمادها</p>}
+        {s.savedMsg && <p className="flex items-center justify-center gap-1 rounded-xl bg-emerald-50 px-3 py-2 text-xs font-black text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"><Check size={14} /> {s.savedMsg}</p>}
+        <button disabled={s.saving} type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#03231c] py-3.5 text-xs font-black text-white shadow-lg transition hover:bg-emerald-900 disabled:opacity-50 cursor-pointer">
+          {s.saving ? <Loader2 size={15} className="animate-spin text-[#d4af37]" /> : <Check size={15} className="text-[#d4af37]" />}
+          <span>{s.saving ? "جاري حفظ الإعدادات..." : "حفظ جميع الإعدادات"}</span>
         </button>
       </div>
     </form>

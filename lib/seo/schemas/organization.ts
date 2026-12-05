@@ -22,9 +22,9 @@ export function generateWebsiteSchema() {
   return {
     "@type": "WebSite",
     "@id": `${siteConfig.url}/#website`,
-    url: siteConfig.url,
-    name: `${siteConfig.name} — الموقع الرسمي`,
-    alternateName: [siteConfig.englishName, siteConfig.clanName],
+    url: `${siteConfig.url}/`,
+    name: siteConfig.name,
+    alternateName: [siteConfig.clanName, siteConfig.englishName, "الشيخ حسن الفرحات الجنيدي"],
     description: siteConfig.description,
     inLanguage: "ar-IQ",
     publisher: { "@id": `${siteConfig.url}/#organization` },

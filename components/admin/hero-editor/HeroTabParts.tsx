@@ -1,5 +1,6 @@
 "use client";
 
+import { chipCls } from "@/lib/utils/ui-selection";
 import type { HeroConfig, HeroImageSize } from "@/types/hero-config";
 import { ToggleSwitch } from "@/components/admin/shared/ToggleSwitch";
 import { ImageDropzone } from "@/components/admin/shared/ImageDropzone";
@@ -22,7 +23,7 @@ export function HeroTabParts({ config, onChange }: { config: HeroConfig; onChang
             <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">حجم الصورة:</span>
             <div className="flex gap-1">
               {SIZES.map((s) => (
-                <button key={s.id} type="button" onClick={() => onChange({ ...config, heroImageSize: s.id })} className={`rounded-lg px-2.5 py-1 text-[11px] font-bold cursor-pointer ${config.heroImageSize === s.id ? "bg-emerald-700 text-white" : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200"}`}>{s.label}</button>
+                <button key={s.id} type="button" aria-pressed={config.heroImageSize === s.id} onClick={() => onChange({ ...config, heroImageSize: s.id })} className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${chipCls(config.heroImageSize === s.id)}`}>{s.label}</button>
               ))}
             </div>
           </div>

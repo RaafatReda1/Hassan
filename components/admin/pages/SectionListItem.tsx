@@ -1,6 +1,7 @@
 "use client";
 
 import { Eye, EyeOff, GripVertical } from "lucide-react";
+import { cardSelectCls } from "@/lib/utils/ui-selection";
 import type { CMSSection } from "@/types/cms";
 
 const LABELS: Record<string, string> = {
@@ -30,7 +31,7 @@ export function SectionListItem({ section, selected, onSelect, onToggleVisible, 
       onDragOver={(e) => e.preventDefault()}
       onDrop={onDrop}
       onClick={onSelect}
-      className={`flex cursor-pointer items-center justify-between gap-2 rounded-2xl border-2 p-3 transition ${selected ? "border-emerald-600 bg-emerald-50/70 shadow-xs dark:bg-emerald-950/40" : "border-slate-200/80 bg-white hover:border-emerald-300 dark:border-slate-800 dark:bg-slate-900/60"} ${!section.is_visible ? "opacity-60" : ""}`}
+      className={`flex cursor-pointer items-center justify-between gap-2 rounded-2xl p-3 transition ${cardSelectCls(selected)} ${!section.is_visible ? "opacity-60" : ""}`}
     >
       <div className="flex min-w-0 items-center gap-2">
         <span className="cursor-grab text-slate-400" title="اسحب لتغيير الترتيب"><GripVertical size={16} /></span>
