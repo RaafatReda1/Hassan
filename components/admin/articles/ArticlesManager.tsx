@@ -6,15 +6,13 @@ import type { Article, Category } from "@/types/article";
 import { ArticleAdminCard } from "./ArticleAdminCard";
 import { ArticleEditorModal } from "./ArticleEditorModal";
 import { saveAdminArticle, deleteAdminArticle, toggleArticlePublish } from "@/lib/data/articles-mutations";
+import { confirmDialog } from "@/lib/utils/app-dialog";
 
 export function ArticlesManager({ initialArticles, categories }: { initialArticles: Article[]; categories: Category[] }) {
   const [articles, setArticles] = useState<Article[]>(initialArticles);
-  const [search, setSearch] = useState("");
-  const [err, setErr] = useState("");
+  const [search, setSearch] = useState(""), [err, setErr] = useState("");
   const [modalItem, setModalItem] = useState<Partial<Article> | null | undefined>(undefined);
-
   const filtered = articles.filter((a) => a.title.toLowerCase().includes(search.toLowerCase()));
-
   const handleSave = async (art: Partial<Article>) => {
     setErr("");
     const res = await saveAdminArticle(art);
@@ -23,16 +21,12 @@ export function ArticlesManager({ initialArticles, categories }: { initialArticl
     else setArticles((p) => [res.saved!, ...p]);
     setModalItem(undefined);
   };
-
   const handleDelete = async (id: number) => {
-    if (!confirm("هل أنت متأكد من رغبتك في حذف هذا المقال؟")) return;
-    await deleteAdminArticle(id);
-    setArticles((prev) => prev.filter((a) => a.id !== id));
+    if (!(await confirmDialog({ title: "حذف الخبر أو المقال", message: "هل أنت متأكد من رغبتك في حذف هذا المقال نهائياً؟ لا يمكن التراجع بعد الحذف.", confirmText: "نعم، حذف المقال", tone: "danger" }))) return;
+    await deleteAdminArticle(id); setArticles((prev) => prev.filter((a) => a.id !== id));
   };
-
   const handleToggle = async (id: number, current: boolean) => {
-    await toggleArticlePublish(id, !current);
-    setArticles((prev) => prev.map((a) => (a.id === id ? { ...a, is_published: !current } : a)));
+    await toggleArticlePublish(id, !current); setArticles((prev) => prev.map((a) => (a.id === id ? { ...a, is_published: !current } : a)));
   };
 
   return (

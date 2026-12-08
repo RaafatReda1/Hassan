@@ -7,6 +7,7 @@ import type { NavItem } from "@/types/cms";
 import { NavItemRow } from "./NavItemRow";
 import { NavItemModal } from "./NavItemModal";
 import { saveNavItem, deleteNavItem, toggleNavItemVisible } from "@/lib/data/navigation-actions";
+import { confirmDialog } from "@/lib/utils/app-dialog";
 
 export function NavigationManager({ initialItems }: { initialItems: NavItem[] }) {
   const [items, setItems] = useState<NavItem[]>(initialItems);
@@ -19,7 +20,7 @@ export function NavigationManager({ initialItems }: { initialItems: NavItem[] })
     setModalItem(undefined);
   };
   const handleDelete = async (id: number) => {
-    if (!confirm("هل أنت متأكد من رغبتك في حذف هذا الرابط؟")) return;
+    if (!(await confirmDialog({ title: "حذف رابط من القائمة", message: "هل أنت متأكد من رغبتك في حذف هذا الرابط من قائمة التنقل؟", confirmText: "نعم، حذف الرابط", tone: "danger" }))) return;
     await deleteNavItem(id); setItems((prev) => prev.filter((i) => i.id !== id));
   };
   const handleToggle = async (id: number, current: boolean) => {

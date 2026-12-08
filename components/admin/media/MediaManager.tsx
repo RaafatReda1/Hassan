@@ -7,6 +7,7 @@ import { MediaCard } from "./MediaCard";
 import { MediaUploader } from "./MediaUploader";
 import { MediaStorageBar } from "./MediaStorageBar";
 import { deleteMediaAsset } from "@/lib/data/media-actions";
+import { confirmDialog } from "@/lib/utils/app-dialog";
 
 export function MediaManager({ initialAssets }: { initialAssets: MediaAsset[] }) {
   const [assets, setAssets] = useState<MediaAsset[]>(initialAssets);
@@ -20,7 +21,7 @@ export function MediaManager({ initialAssets }: { initialAssets: MediaAsset[] })
   const handleUploaded = (newAsset: MediaAsset) => setAssets((prev) => [newAsset, ...prev]);
 
   const handleDelete = async (id: number, storagePath: string) => {
-    if (!confirm("هل أنت متأكد من رغبتك في حذف هذا الملف من الوسائط؟")) return;
+    if (!(await confirmDialog({ title: "حذف ملف من الوسائط", message: "هل أنت متأكد من رغبتك في حذف هذا الملف نهائياً من مكتبة الوسائط؟", confirmText: "نعم، حذف الملف", tone: "danger" }))) return;
     await deleteMediaAsset(id, storagePath);
     setAssets((prev) => prev.filter((a) => a.id !== id));
   };

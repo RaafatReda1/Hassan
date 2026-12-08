@@ -23,6 +23,9 @@
   --site-radius: 24px;
   --checker-bg: #f1f5f9;
   --checker-sq: #e2e8f0;
+  color-scheme: light;
+  --scroll-thumb: rgba(15, 23, 42, 0.22);
+  --scroll-thumb-hover: rgba(4, 120, 87, 0.55);
 }
 .dark {
   --background: #050811;
@@ -36,6 +39,9 @@
   --site-surface: #050811;
   --checker-bg: #0b1220;
   --checker-sq: rgba(255, 255, 255, 0.045);
+  color-scheme: dark;
+  --scroll-thumb: rgba(148, 163, 184, 0.22);
+  --scroll-thumb-hover: rgba(212, 175, 55, 0.55);
 }
 
 body {
@@ -67,4 +73,28 @@ body {
     linear-gradient(45deg, var(--checker-sq) 25%, transparent 25%, transparent 75%, var(--checker-sq) 75%);
   background-size: 16px 16px;
   background-position: 0 0, 8px 8px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+@-moz-document url-prefix() {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
 }
