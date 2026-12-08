@@ -9,11 +9,9 @@ import { HomePageContent } from "@/components/home/HomePageContent";
 import { PausedScreen } from "@/components/paused/PausedScreen";
 
 export const instant = false;
-export const metadata: Metadata = buildMetadata({
-  title: siteConfig.defaultTitle,
-  description: siteConfig.description,
-  image: "/og-main.jpg",
-});
+export const metadata: Metadata = SITE_PAUSED
+  ? { title: { absolute: "App Paused" }, description: "This application is currently paused.", robots: { index: false, follow: false } }
+  : buildMetadata({ title: siteConfig.defaultTitle, description: siteConfig.description, image: "/og-main.jpg" });
 
 export default function HomePage() {
   if (SITE_PAUSED) return <PausedScreen />;

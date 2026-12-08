@@ -8,7 +8,7 @@ import { LiveEditShell } from "@/components/live-edit/LiveEditShell";
 import { SiteThemeApplier } from "@/components/theme/SiteThemeApplier";
 import "./globals.css";
 
-export const viewport: Viewport = { themeColor: "#03231c", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: SITE_PAUSED ? "#000000" : "#03231c", width: "device-width", initialScale: 1 };
 const ogUrl = toAbsoluteUrl(siteConfig.defaultOgImage);
 
 export const metadata: Metadata = {
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl" className="h-full" suppressHydrationWarning>
-      <body className="relative flex min-h-screen flex-col bg-[var(--site-surface,#fafbfc)] text-slate-900 antialiased dark:bg-[#050811] dark:text-slate-100" suppressHydrationWarning>
+      <body className={SITE_PAUSED ? "relative flex min-h-screen flex-col bg-black text-white antialiased" : "relative flex min-h-screen flex-col bg-[var(--site-surface,#fafbfc)] text-slate-900 antialiased dark:bg-[#050811] dark:text-slate-100"} suppressHydrationWarning>
         {SITE_PAUSED ? <main className="relative z-10 flex-1">{children}</main> : (<>
           <SiteThemeApplier />
           <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,color-mix(in_srgb,var(--site-primary,#03231c)_10%,transparent),transparent)] dark:bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,color-mix(in_srgb,var(--site-secondary,#d4af37)_12%,transparent),transparent)]" />
